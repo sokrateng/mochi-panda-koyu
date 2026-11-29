@@ -15,6 +15,29 @@ const NEWS = [
     ],
     bye: 'İyi eğlenceler! 💖',
   },
+  {
+    ver: '1.3', title: 'Deniz Adaları ve Evcil Dostlar',
+    hello: 'Merhaba Hira! 🐼 Bu sürümde denizlere açıldık:',
+    items: [
+      { who: 'yunus', t: 'Cik cik! Köyün limanından Deniz Adalarına gidebilirsin. Her hayvanı kurtardıkça yeni bir ada ve köprü açılır! 🏝️' },
+      { who: 'tavsan', t: 'Panda Köyü büyüdü, yeni ev arsaları geldi. Evinin yerini sen seçersin! 🏡' },
+      { who: 'kedi', t: 'Yeni kıyafetler giyebilir, peşinden gelen bir evcil hayvan seçebilirsin. 👗🐾' },
+      { who: 'tilki', t: 'Hatta kedi, köpek, kuş, tavşan ya da kaplumbağa olabilirsin! 🦊' },
+      { who: 'kaplumbaga', t: 'Odada arkadaşınla aynı ekranı görürsünüz, aracının rengi de ona görünür. 🤝' },
+    ],
+    bye: 'Denizde görüşürüz! 🌊',
+  },
+  {
+    ver: '1.2', title: 'Sonsuz Dünyalar ve 3 Katlı Ev',
+    hello: 'Merhaba Hira! 🐼 Bu sürümde macera hiç bitmiyor:',
+    items: [
+      { who: 'aslan', t: 'Rraaar! Her hayvanı kurtardığında yeni bir dünya açılır, bu böyle devam eder! 🌍' },
+      { who: 'kopek', t: 'Hav hav! Araçlarının boyutunu ve rengini istediğin gibi ayarlayabilirsin. 🚗' },
+      { who: 'maymun', t: 'Uu-aa! Uçarken bırakınca hızlıca yere inersin, yürümek de daha hızlı! 🪽' },
+      { who: 'koyun', t: 'Mee! Arkadaşların evinde pijama partisi yapabilir, evini 3 kata kadar yükseltebilirsin. 🌙' },
+    ],
+    bye: 'Yeni dünyalarda görüşürüz! ✨',
+  },
 ];
 const NEWS_ART = `<svg viewBox="0 0 360 180" class="newsart" role="img" aria-label="Oyun parkı ve dev ev">
 <defs><linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb8e0"/><stop offset=".55" stop-color="#c9e8ff"/><stop offset="1" stop-color="#fff4c8"/></linearGradient>
@@ -58,6 +81,12 @@ News.show = () => {
   showScreen(`<div class="panel newspanel">${NEWS_ART}${list.map((n, k) => News.section(n, k)).join('')}<button class="btn" data-act="newsok">🐼 Hadi oynayalım!</button></div>`, 'news'); Sfx.play('quest');
 };
 Ex.acts.newsok = () => closeScreen();
+/* tüm sürümler: menüden ve ana ekrandan açılır */
+News.all = () => {
+  showScreen(`<div class="panel newspanel">${closeBtn}<h2>📰 Yenilikler</h2><p class="sub">Bütün sürümler ve neler eklendi. En yeni en üstte!</p>${NEWS.map((n, k) => `<div class="nver">${News.section(n, k)}</div>`).join('')}<button class="btn" data-act="newsback">Tamam</button></div>`, 'newsall');
+};
+Ex.acts.newsall = () => News.all();
+Ex.acts.newsback = () => { closeScreen(); if (G.mode === 'title') showTitle(); };
 /* yeni oyuncuya gösterme (ilk kez oynuyor); sürüm değişince eski oyuncuya bir kez göster */
 Ex.mods.push({
   update() {

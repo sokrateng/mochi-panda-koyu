@@ -249,3 +249,4 @@ kbd{background:var(--ink);color:#fff;border-radius:8px;padding:2px 8px;font-fami
 @keyframes navbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .newspanda{animation:newsbob 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes newsbob{0%,100%{transform:translate(150px,96px)}50%{transform:translate(150px,90px)}}
+.nver{border-top:3px dashed #e7dcc2;margin-top:12px;padding-top:6px}.nver:first-of-type{border-top:0;margin-top:0}
