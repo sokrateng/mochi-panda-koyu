@@ -66,3 +66,7 @@ Sonra `http://localhost:3000` adresini aç. 3B kütüphane (three.js) ve PeerJS 
 - **Evler** 4 kat geniş (her kenar 2 kat) ve **10 katlı**: kendi evin (Yapı Tezgahı'ndan kat kat) ve tüm arkadaş evleri. Köy 380 birime büyüdü; 41 mahalle arsası + 6 ev arsası.
 - **Oyun Parkı** (köyün doğu yarısı, `js/park.js`): trambolinler, mega trambolin, 3 kaydırak, zip-line, salıncaklar, atlıkarınca, dönme dolap, parkur kulesi, top havuzu.
 - **Dev karakter:** Ayarlar > Boyut kaydırıcısı artık %800'e kadar; hazır düğmeler: Dev, Dev Dev, Dev Dev Dev. Hız, zıplama, kamera ve çarpışma boyuta göre büyür.
+
+## Yenilikler penceresi
+`js/news.js` içindeki `NEWS` listesinin başına yeni bir kayıt (`ver`, `title`, `items`) eklenirse, oyuncuya yeni sürümde bir kez görsel bir "Yeni Sürüm" penceresi çıkar. Sürüm numarası aynı kaldıkça tekrar gösterilmez.
+- Birinci kişi bakış: **G** tuşu ya da 👁️ düğmesi.

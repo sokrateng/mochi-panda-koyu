@@ -655,6 +655,20 @@ function updatePlayerVisual(dt) {
 }
 
 /* ---------- Kamera ---------- */
+/* Birinci kişi: panda'nın gözlerinden bak (G tuşu ya da 👁️ düğmesi) */
+G.fp = false;
+G.toggleEye = () => {
+  G.fp = !G.fp; if (G.fp) cam.pitch = 0.65; camera.fov = G.fp ? 72 : 60; camera.updateProjectionMatrix();
+  const b = $('btnEye'); if (b) { b.textContent = G.fp ? '🐼' : '👁️'; b.classList.toggle('on', G.fp); }
+  if (G.ui) G.ui.toast(G.fp ? '👁️ Pandanın gözlerinden bakıyorsun! Geri dönmek için G.' : '🐼 Normal kamera.'); Sfx.play('click');
+};
+function fpCamera() {
+  const s = charSize(), lp = (0.65 - cam.pitch) * 1.3, cl = Math.cos(lp), d = new T.Vector3(-Math.sin(cam.yaw) * cl, Math.sin(lp), -Math.cos(cam.yaw) * cl);
+  const head = new T.Vector3(P.pos.x, P.pos.y + 1.48 * s, P.pos.z); camera.position.set(head.x + d.x * 0.32 * s, head.y + (Ex.seat && Ex.seat.kind === 'lie' ? 0 : 0), head.z + d.z * 0.32 * s);
+  if (G.shake > 0) { camera.position.x += rand(-1, 1) * G.shake * 0.15; camera.position.y += rand(-1, 1) * G.shake * 0.15; }
+  camera.lookAt(camera.position.x + d.x, camera.position.y + d.y, camera.position.z + d.z); cam.pos.copy(camera.position);
+  if (P.mesh && P.mesh.visible) { P.mesh.visible = false; G.fpHidden = true; }
+}
 function snapCamera() { cam.target.set(P.pos.x, P.pos.y + 1.4 * charSize(), P.pos.z); placeCamera(1); }
 function placeCamera(k) {
   const cp = Math.cos(cam.pitch), cd = cam.dist * Math.pow(bigK(), 0.9), want = new T.Vector3(cam.target.x + Math.sin(cam.yaw) * cp * cd, cam.target.y + Math.sin(cam.pitch) * cd, cam.target.z + Math.cos(cam.yaw) * cp * cd);
@@ -673,6 +687,8 @@ function updateCamera(dt) {
   }
   if (Input.keys.has('ArrowLeft')) cam.yaw += dt * 2.2; if (Input.keys.has('ArrowRight')) cam.yaw -= dt * 2.2;
   if (Input.keys.has('ArrowUp')) cam.pitch = clamp(cam.pitch - dt * 1.2, 0.05, 1.25); if (Input.keys.has('ArrowDown')) cam.pitch = clamp(cam.pitch + dt * 1.2, 0.05, 1.25);
+  if (G.fp && G.mode === 'play') { fpCamera(); return; }
+  if (G.fpHidden && P.mesh) { P.mesh.visible = true; G.fpHidden = false; }
   cam.dist = clamp(cam.dist, 5, 18); if (G.bossFight && cam.dist < 14) cam.dist += dt * 5;
   const k = Math.min(1, dt * 9); cam.target.x = lerp(cam.target.x, P.pos.x, k); cam.target.z = lerp(cam.target.z, P.pos.z, k); cam.target.y = lerp(cam.target.y, P.pos.y + 1.4 * charSize(), Math.min(1, dt * 5));
   placeCamera(Math.min(1, dt * 14));
@@ -684,7 +700,7 @@ addEventListener('keydown', (e) => {
   if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
   if (e.repeat) return; Input.keys.add(e.code); Sfx.init();
   if (G.mode !== 'play') return;
-  if (e.code === 'Space') doJump(); else if (e.code === 'KeyC' && !P.fly) doRoll(); else if (e.code === 'KeyV') doInvis(); else if (e.code === 'KeyF') toggleFly();
+  if (e.code === 'Space') doJump(); else if (e.code === 'KeyC' && !P.fly) doRoll(); else if (e.code === 'KeyV') doInvis(); else if (e.code === 'KeyF') toggleFly(); else if (e.code === 'KeyG') G.toggleEye();
   else if (e.code === 'KeyX' || e.code === 'KeyJ') doHit(); else if (e.code === 'KeyN' || e.code === 'KeyQ') Nets.throw();
   else if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') { P.sprintKey = true; toggleSprint(true); }
   else if (/^Digit[0-7]$/.test(e.code)) selectVehicle(e.code === 'Digit0' ? null : VEH_ORDER[+e.code.slice(5) - 1]); else if (e.code === 'KeyB') G.ui.openBag(); else if (e.code === 'KeyM') G.ex.openMap(); else if (e.code === 'KeyE' && G.interact) G.interact.fn(); else if (e.code === 'Escape') G.ui.openMenu(); else if (e.code === 'KeyM') G.ui.toggleMute();
@@ -735,7 +751,7 @@ function frame(now) {
   }
 }
 G.start = () => {
-  loadSave(); G.applyQuality(); P.mesh = makePanda(save.equip); scene.add(P.mesh); applySize(); G.setSettings = () => { Sfx.applySettings(); };
+  loadSave(); G.applyQuality(); P.mesh = makePanda(save.equip); scene.add(P.mesh); applySize(); G.setSettings = () => { Sfx.applySettings(); }; { const on = !!(save.settings.music || save.settings.sfx), mb = $('btnMute'); if (mb) mb.textContent = on ? '🔊' : '🔇'; Voice.applyMute && Voice.applyMute(!on); }
   requestAnimationFrame(frame);
 };
 G.applyQuality = () => { renderer.setPixelRatio(pixelRatio()); resize(); };

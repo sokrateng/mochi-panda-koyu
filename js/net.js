@@ -37,10 +37,11 @@ const Voice = {
     this.calls.set(id, call);
     call.on('stream', (rs) => this.attach(id, rs)); call.on('close', () => this.detach(id)); call.on('error', () => this.detach(id));
   },
+  applyMute(off) { this.off = off; this.audios.forEach((a) => { a.muted = off; }); },
   attach(id, rs) {
     let a = this.audios.get(id);
     if (!a) { a = document.createElement('audio'); a.autoplay = true; a.setAttribute('playsinline', ''); document.body.appendChild(a); this.audios.set(id, a); }
-    a.srcObject = rs; a.play().catch(() => { /* kullanıcı etkileşimi bekleniyor */ });
+    a.muted = !!this.off; a.srcObject = rs; a.play().catch(() => { /* kullanıcı etkileşimi bekleniyor */ });
     try { this.ctx = this.ctx || new (window.AudioContext || window.webkitAudioContext)(); const an = this.ctx.createAnalyser(); an.fftSize = 256; this.ctx.createMediaStreamSource(rs).connect(an); this.analysers.set(id, an); } catch (_) { /* konuşma göstergesi yok */ }
   },
   detach(id) { this.calls.delete(id); const a = this.audios.get(id); if (a) { a.remove(); this.audios.delete(id); } this.analysers.delete(id); },

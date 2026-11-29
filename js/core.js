@@ -265,14 +265,19 @@ const MUSIC = {
 const Sfx = {
   ctx: null, master: null, sfxG: null, musG: null, theme: 'village', step: 0, next: 0, idx: 2, timer: 0,
   init() {
-    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
+    if (this.ctx) { if (this.ctx.state === 'suspended' && (save.settings.sfx || save.settings.music)) this.ctx.resume(); return; }
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     this.ctx = new AC(); this.master = this.ctx.createGain(); this.master.gain.value = 0.7; this.master.connect(this.ctx.destination);
     this.sfxG = this.ctx.createGain(); this.sfxG.connect(this.master); this.musG = this.ctx.createGain(); this.musG.connect(this.master);
     this.applySettings(); this.next = this.ctx.currentTime + 0.1;
     this.timer = setInterval(() => this.tick(), 120);
   },
-  applySettings() { if (!this.ctx) return; this.sfxG.gain.value = save.settings.sfx ? 0.6 : 0; this.musG.gain.value = save.settings.music ? 0.22 : 0; },
+  applySettings() {
+    const off = !(save.settings.sfx || save.settings.music);
+    if (typeof Voice !== 'undefined' && Voice.applyMute) Voice.applyMute(off);
+    if (!this.ctx) return; this.sfxG.gain.value = save.settings.sfx ? 0.6 : 0; this.musG.gain.value = save.settings.music ? 0.22 : 0; this.master.gain.value = off ? 0 : 0.7;
+    if (off && this.ctx.state === 'running') this.ctx.suspend(); else if (!off && this.ctx.state === 'suspended') this.ctx.resume();
+  },
   setTheme(t) { if (MUSIC[t]) { this.theme = t; this.idx = 2; } },
   osc(freq, dur, type = 'sine', vol = 0.3, slide = 0, when = 0, dest = null) {
     if (!this.ctx) return; const t0 = this.ctx.currentTime + when;

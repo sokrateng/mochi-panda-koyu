@@ -238,3 +238,14 @@ kbd{background:var(--ink);color:#fff;border-radius:8px;padding:2px 8px;font-fami
 .chatlog .msg{max-width:84%;padding:8px 12px;border-radius:16px;font-weight:700;line-height:1.35;word-break:break-word}
 .chatlog .msg.fr{align-self:flex-start;background:#fff;box-shadow:0 3px 0 #e7dcc2}
 .chatlog .msg.me{align-self:flex-end;background:#ffd9a8;box-shadow:0 3px 0 #e8b878}
+.newspanel{text-align:center}.newspanel .newsart{width:100%;height:auto;border-radius:22px;box-shadow:0 6px 0 #e7dcc2;margin-bottom:10px}
+.newspanel .newstitle{font-family:var(--font-d);font-weight:800;font-size:1.3rem;color:#d9531e;margin:0 0 4px}
+.newslist{list-style:none;padding:0;margin:10px 0;text-align:left;display:flex;flex-direction:column;gap:8px}
+.nrow{display:flex;align-items:center;gap:10px}.nrow.rev{flex-direction:row-reverse}
+.nav{flex:0 0 72px;text-align:center;font-size:.72rem;line-height:1.1;animation:navbob 1.8s ease-in-out infinite}.nav b{display:block}.nface{width:64px;height:68px;display:block;margin:0 auto 2px}
+.nbub{position:relative;flex:1;border-radius:18px;padding:10px 12px;font-weight:800;line-height:1.35;box-shadow:0 3px 0 #e7dcc2}
+.nrow .nbub::before{content:"";position:absolute;top:50%;left:-7px;width:14px;height:14px;background:inherit;transform:translateY(-50%) rotate(45deg);border-radius:3px}
+.nrow.rev .nbub::before{left:auto;right:-7px}
+@keyframes navbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.newspanda{animation:newsbob 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes newsbob{0%,100%{transform:translate(150px,96px)}50%{transform:translate(150px,90px)}}

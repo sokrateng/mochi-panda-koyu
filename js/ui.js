@@ -148,7 +148,7 @@ const ui = (G.ui = {
     showScreen(`<div class="panel">${closeBtn}<h2>🎮 Kontroller</h2><p class="sub">Bilgisayar</p><div class="keys">
       <span><kbd>W A S D</kbd></span><span>Yürü</span><span><kbd>Boşluk</kbd></span><span>Zıpla (havada tekrar: çift zıplama)</span><span><kbd>C</kbd></span><span>Yuvarlan (tahta duvarı kırar)</span>
       <span><kbd>Shift</kbd></span><span>Hızlı koş</span><span><kbd>V</kbd></span><span>Görünmez ol</span><span><kbd>F</kbd></span><span>Uç (Boşluk: yüksel, C: alçal)</span>
-      <span><kbd>X</kbd></span><span>Vur 👊 (düşmanı uyutur, sersemlemiş boss'a hasar verir)</span><span><kbd>N</kbd></span><span>Ağ at 🕸️ (boss'u ve düşmanı yakalar)</span><span><kbd>E</kbd></span><span>Konuş / kullan</span><span><kbd>1-7</kbd></span><span>Araç seç (kaykay, paten, scooter, bisiklet, araba, uçan halı, uçak), <kbd>0</kbd> yürü</span><span><kbd>B</kbd></span><span>Çantayı aç</span><span><kbd>Fare sürükle</kbd></span><span>Kamerayı çevir</span><span><kbd>← →</kbd></span><span>Kamerayı çevir</span></div>
+      <span><kbd>X</kbd></span><span>Vur 👊 (düşmanı uyutur, sersemlemiş boss'a hasar verir)</span><span><kbd>N</kbd></span><span>Ağ at 🕸️ (boss'u ve düşmanı yakalar)</span><span><kbd>E</kbd></span><span>Konuş / kullan</span><span><kbd>1-7</kbd></span><span>Araç seç (kaykay, paten, scooter, bisiklet, araba, uçan halı, uçak), <kbd>0</kbd> yürü</span><span><kbd>G</kbd></span><span>Panda'nın gözlerinden bak (birinci kişi)</span><span><kbd>B</kbd></span><span>Çantayı aç</span><span><kbd>Fare sürükle</kbd></span><span>Kamerayı çevir</span><span><kbd>← →</kbd></span><span>Kamerayı çevir</span></div>
       <p class="sub" style="margin-top:14px">Tablet / Telefon</p><p class="note">Sol tarafta joystick, sağda zıpla ve yetenek düğmeleri. Ekranın boş yerini sürükleyerek kamerayı çevir.</p></div>`, 'controls');
   },
   openMP() {
@@ -229,7 +229,7 @@ function startPlaying() {
   if (!save.intro) showScreen(`<div class="panel"><h2>🐼 Mochi'nin Macerası</h2><p style="font-weight:800;font-size:1.1rem;line-height:1.5">Bir gün Dev Fare, Kaplan ve Kötü Ayı Panda Köyü'ndeki tüm arkadaşları gizli yerlere hapsetti. Köy bomboş kaldı…<br><br>Ama Mochi pes etmedi! Portallardan geçerek üç gizli dünyaya git, arkadaşlarını kurtar ve köyü yeniden neşeyle doldur!</p>
     <p class="note">Mochi'nin 5 süper gücü var: çift zıplama, yuvarlanma, hızlı koşu, görünmezlik ve uçma. Arkadaşlarını kurtarınca sana hediyeler verirler. Bambu paralarıyla da Mochi'yi dilediğin gibi giydirebilirsin. 🪙</p><div class="row" style="justify-content:center;margin-top:14px"><button class="btn sun" data-act="startgame">🚀 Hadi Başlayalım!</button></div></div>`, 'story');
 }
-$('btnMenu').onclick = () => ui.openMenu(); $('btnQuests').onclick = () => ui.openQuests(); $('btnMute').onclick = () => ui.toggleMute();
+$('btnMenu').onclick = () => ui.openMenu(); $('btnQuests').onclick = () => ui.openQuests(); $('btnMute').onclick = () => ui.toggleMute(); $('btnEye').onclick = () => G.toggleEye();
 $('interactBtn').onclick = () => G.interact && G.interact.fn();
 $('btnChat').onclick = () => ui.openChat();
 $('btnMic').onclick = async () => { if (!Voice.on) { await Voice.start(); Net.send(Net.hello()); Net.players.forEach((p, id) => { if (p.v && Net.id < id) Voice.callPeer(id); }); } else Voice.setMuted(!Voice.muted); };
