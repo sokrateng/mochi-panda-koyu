@@ -208,10 +208,11 @@ function copyText(text, msg) {
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done).catch(fallback); else fallback();
 }
 function keepName() { const n = $('nameIn'); if (n) { save.name = cleanName(n.value); queueSave(); } }
-const sizeBox = () => `<div class="sizebox"><span>🐜</span><input type="range" id="sizeIn" min="60" max="150" step="5" value="${Math.round((save.settings.size || 1) * 100)}" aria-label="Karakter boyutu"><span>🐘</span><b id="sizeVal">${Math.round((save.settings.size || 1) * 100)}%</b></div>`;
+const sizeBox = () => `<div class="sizebox"><span>🐜</span><input type="range" id="sizeIn" min="60" max="800" step="5" value="${Math.round((save.settings.size || 1) * 100)}" aria-label="Karakter boyutu"><span>🦖</span><b id="sizeVal">${Math.round((save.settings.size || 1) * 100)}%</b></div><div class="row" style="gap:6px;margin-top:6px"><button class="tab" data-act="sizeset" data-v="100">🐼 Normal</button><button class="tab" data-act="sizeset" data-v="300">🦖 Dev</button><button class="tab" data-act="sizeset" data-v="600">🏔️ Dev Dev</button><button class="tab" data-act="sizeset" data-v="800">🌋 Dev Dev Dev</button></div>`;
+Ex.acts.sizeset = (d) => { save.settings.size = clamp(+d.v / 100, 0.6, 8); const i = $('sizeIn'); if (i) i.value = d.v; const v = $('sizeVal'); if (v) v.textContent = d.v + '%'; G.applySize(); queueSave(); Net.active && Net.send(Net.hello()); Sfx.play('pop'); if (+d.v >= 300) G.ui.toast('🦖 Devsin! Her adımda yer sarsılır!', 'gold'); };
 scrEl.addEventListener('input', (e) => {
   if (e.target.id === 'nameIn') { save.name = cleanName(e.target.value); queueSave(); }
-  if (e.target.id === 'sizeIn') { save.settings.size = clamp(+e.target.value / 100, 0.6, 1.5); $('sizeVal').textContent = Math.round(save.settings.size * 100) + '%'; G.applySize(); queueSave(); Net.active && Net.send(Net.hello()); }
+  if (e.target.id === 'sizeIn') { save.settings.size = clamp(+e.target.value / 100, 0.6, 8); $('sizeVal').textContent = Math.round(save.settings.size * 100) + '%'; G.applySize(); queueSave(); Net.active && Net.send(Net.hello()); }
 });
 scrEl.addEventListener('change', (e) => { if (e.target.id === 'nameIn') { save.name = cleanName(e.target.value); queueSave(); Net.active && Net.send(Net.hello()); } });
 

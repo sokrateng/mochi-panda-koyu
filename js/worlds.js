@@ -270,14 +270,14 @@ function scatter(w, n, fn, ex, bounds, rngSeed) {
 /* ---------- KÖY ---------- */
 /* Arkadaş evleri: js/friends.js (Fh) tarafından, oyuncu yaklaştıkça kurulur. */
 function buildVillage() {
-  const vflats = [[0, 10, 22, 34, 0], [-31, 4, 14, 22, 0], [-27, -14, 14, 22, 0], [31, 4, 14, 22, 0], [27, -14, 14, 22, 0], [0, 33, 14, 22, 0], [-20, -28, 9, 16, 0], [0, -37, 9, 16, 0], [20, -28, 9, 16, 0], [30, 40, 8, 14, 0], [125, -40, 11, 19, 0]]
-    .concat(HOME_PLOTS.map((p) => [p.x, p.z, 32, 44, 0]), Fh.slots.map((p) => [p.x, p.z, 13, 20, 0]));
-  const vpaths = [[[0, 10], [-31, 4]], [[0, 10], [-27, -14]], [[0, 10], [31, 4]], [[0, 10], [27, -14]], [[0, 10], [0, 33]], [[0, -6], [-20, -28]], [[0, -6], [0, -37]], [[0, -6], [20, -28]], [[0, 10], [30, 40]], [[31, 4], [125, -40]]]
-    .concat(HOME_PLOTS.map((p) => [[p.x + 24, p.z], [p.x + 36, p.z]]));
+  const vflats = [[0, 10, 22, 34, 0], [-20, -28, 9, 16, 0], [0, -37, 9, 16, 0], [20, -28, 9, 16, 0], [30, 40, 8, 14, 0], [245, -40, 11, 19, 0]]
+    .concat(FH_ORIG.map((o) => [o[1], o[2], 26, 36, 0]), HOME_PLOTS.map((p) => [p.x, p.z, 52, 66, 0]), Fh.slots.map((p) => [p.x, p.z, 22, 32, 0]), Park.flats());
+  const vpaths = [[[0, 10], [-46, 8]], [[0, 10], [-46, -36]], [[0, 10], [-46, 52]], [[0, 10], [0, 62]], [[0, -6], [-20, -28]], [[0, -6], [0, -37]], [[0, -6], [20, -28]], [[0, 10], [30, 40]], [[0, 10], [60, 10]], [[-46, -36], [-46, -80]]]
+    .concat(HOME_PLOTS.map((p) => [[p.x + 40, p.z], [p.x + 52, p.z]]), Park.paths());
   const inFlat = (x, z) => vflats.some((q) => Math.hypot(x - q[0], z - q[1]) < q[2] + 3);
   const w = openWorld({
-    id: 'village', sky: [0x4fc3ff, 0xd9f6ff], fog: 0xd9f6ff, fogD: 0.0042, water: 0x3fb6e8, hemi: [0xffffff, 0x9acb8a, 0.85], sunI: 0.9, theme: 'village', rx: 200, rz: 200, half: 220, reach: 200, mapHalf: 215, flats: vflats, paths: vpaths, waterY: -1.2,
-    grass: [0x6bc94a, 0x7fdc58, 0x5ab83e], grassCount: 36000, relief: { pits: 2, mounds: 5, amp: 0.6, minBase: 2.6 },
+    id: 'village', sky: [0x4fc3ff, 0xd9f6ff], fog: 0xd9f6ff, fogD: 0.0042, water: 0x3fb6e8, hemi: [0xffffff, 0x9acb8a, 0.85], sunI: 0.9, theme: 'village', rx: 380, rz: 380, half: 400, reach: 380, mapHalf: 395, step: 2.5, flats: vflats, paths: vpaths, waterY: -1.2,
+    grass: [0x6bc94a, 0x7fdc58, 0x5ab83e], grassCount: 70000, relief: { pits: 2, mounds: 5, amp: 0.6, minBase: 2.6 },
     hills: (x, z) => 1.6 * Math.sin(x * 0.05 + 0.5) * Math.cos(z * 0.045) + 0.9 * Math.sin(x * 0.12 + z * 0.1) * Math.cos(x * 0.07) + 1.4,
     color: (x, z, h, sl, pd) => {
       if (Math.hypot(x, z - 10) < 19) return (Math.floor(x / 2) + Math.floor(z / 2)) % 2 ? 0xe2d8c3 : 0xd8cdb6;
@@ -309,9 +309,9 @@ function buildVillage() {
   // ağaçlar, çiçekler
   const ex = exclusions(w), vt = []; w.vtrees = vt;
   const vtree = (x, h, z, sc, col) => { const r = tree(w, x, h, z, sc, col); vt.push({ g: r.g, blk: r.blk, x, z, s: sc }); };
-  scatterT(w, 300, (x, h, z) => vtree(x, h, z, 0.8 + w.rng() * 0.8, pick([0x3fae5a, 0x4fc060, 0x35a055])), ex, { minH: 1 });
-  scatterT(w, 800, (x, h, z) => flower(w, x, h, z, pick([0xff7eb6, 0xffd23f, 0xffffff, 0x8fd0ff])), ex, { minH: 1 });
-  scatterT(w, 110, (x, h, z) => rock(w, x, h, z, 0.6 + w.rng() * 1.2), ex, { minH: 0.9 });
+  scatterT(w, 520, (x, h, z) => vtree(x, h, z, 0.8 + w.rng() * 0.8, pick([0x3fae5a, 0x4fc060, 0x35a055])), ex, { minH: 1 });
+  scatterT(w, 1100, (x, h, z) => flower(w, x, h, z, pick([0xff7eb6, 0xffd23f, 0xffffff, 0x8fd0ff])), ex, { minH: 1 });
+  scatterT(w, 160, (x, h, z) => rock(w, x, h, z, 0.6 + w.rng() * 1.2), ex, { minH: 0.9 });
   scatterT(w, 32, (x, h, z) => bamboo(w, x, h, z, 4.5), ex, { minH: 1 });
   scatterT(w, 44, (x, h, z) => mushroom(w, x, h, z, 0.8 + w.rng() * 0.8, pick([0xff5f5f, 0xffa24a])), ex, { minH: 1 });
   // gökte süzülen adalar (uçmayı öğrenince)

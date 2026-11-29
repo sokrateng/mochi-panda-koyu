@@ -14,7 +14,7 @@ renderer.setPixelRatio(pixelRatio());
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = isTouch ? T.PCFShadowMap : T.PCFSoftShadowMap;
 renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.88;
 const scene = new T.Scene();
-const camera = new T.PerspectiveCamera(60, 1, 0.1, 700);
+const camera = new T.PerspectiveCamera(60, 1, 0.1, 1400);
 const hemi = new T.HemisphereLight(0xffffff, 0x88aa88, 0.8); scene.add(hemi);
 const sun = new T.DirectionalLight(0xfff2d6, 0.9); sun.castShadow = true; sun.shadow.mapSize.set(isTouch ? 1024 : 2048, isTouch ? 1024 : 2048);
 Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, near: 1, far: 140 }); sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.05; scene.add(sun, sun.target);
@@ -122,7 +122,8 @@ const Input = { keys: new Set(), tx: 0, tz: 0, jumpTouch: false, downTouch: fals
 const maxEn = () => (DIFFICULTY[save.difficulty] || DIFFICULTY.normal).fly;
 /* Karakter boyutu ayarlanabilir: çarpışma kutusu da onunla birlikte büyür/küçülür */
 let HW = 0.38, PH = 1.7;
-const charSize = () => clamp(save.settings.size || 1, 0.6, 1.5);
+const charSize = () => clamp(save.settings.size || 1, 0.6, 8);
+const bigK = () => Math.max(1, charSize());
 function applySize() {
   const s = charSize(); HW = 0.38 * s; PH = 1.7 * s; if (P.mesh) P.mesh.scale.setScalar(s);
   const w = G.world; if (!w) return;
@@ -336,7 +337,7 @@ function doJump() {
 function tryJump() {
   if (P.jumpBuf <= 0) return;
   if (P.fly) return;
-  if (P.coyote > 0) { P.vel.y = tryHopBug() ? 19 : 9.8 * (P.vehicle ? VEH[P.vehicle].jump : 1); P.coyote = 0; P.jumps = 1; P.jumpBuf = 0; P.cut = false; P.onGround = false; Sfx.play('jump'); addStat('jumps'); FX.burst(P.pos.x, P.pos.y + 0.1, P.pos.z, 0xffffff, 4, 2, 0.2, 0.4, 2, 0.5); P.squash = -0.5; }
+  if (P.coyote > 0) { P.vel.y = (tryHopBug() ? 19 : 9.8 * (P.vehicle ? VEH[P.vehicle].jump : 1)) * Math.sqrt(bigK()); P.coyote = 0; P.jumps = 1; P.jumpBuf = 0; P.cut = false; P.onGround = false; Sfx.play('jump'); addStat('jumps'); FX.burst(P.pos.x, P.pos.y + 0.1, P.pos.z, 0xffffff, 4, 2, 0.2, 0.4, 2, 0.5); P.squash = -0.5; }
   else if (hasAbility('double') && P.jumps < 2) { tryCurtainBug(); P.vel.y = 9.4 * (P.vehicle ? Math.max(0.6, VEH[P.vehicle].jump) : 1); P.jumps = 2; P.jumpBuf = 0; P.cut = false; Sfx.play('jump2'); addStat('jumps'); addStat('abil'); FX.burst(P.pos.x, P.pos.y + 0.2, P.pos.z, [0xffe24a, 0xffffff], 8, 3, 0.25, 0.5, 2, 0.5); }
 }
 /* ---------- Gizli hileler (bug): sadece gizli kulübelerin yakınında çalışır ---------- */
@@ -407,8 +408,8 @@ function collideAxis(axis, delta, solids) {
   if (w.groundAt) {
     const gh = w.groundAt(p.x, p.z);
     if (axis === 'y') {
-      if (delta <= 0 && P.vel.y <= 0.0001 && p.y <= gh + (P.wasGround ? 0.45 : 0)) { p.y = gh; if (P.vel.y < 0) P.vel.y = 0; P.onGround = true; P.groundIce = !!(w.surfaceAt && w.surfaceAt(p.x, p.z)); }
-    } else if (gh - p.y > Math.max(0.25, Math.abs(delta) * 1.7)) { p[axis] -= delta; P['vel'][axis] = 0; }
+      if (delta <= 0 && P.vel.y <= 0.0001 && p.y <= gh + (P.wasGround ? 0.45 * bigK() : 0)) { p.y = gh; if (P.vel.y < 0) P.vel.y = 0; P.onGround = true; P.groundIce = !!(w.surfaceAt && w.surfaceAt(p.x, p.z)); }
+    } else if (gh - p.y > Math.max(0.25 * bigK(), Math.abs(delta) * 1.7)) { p[axis] -= delta; P['vel'][axis] = 0; }
   }
   for (const s of solids) {
     if (!solidOn(s)) continue;
@@ -416,7 +417,7 @@ function collideAxis(axis, delta, solids) {
     if (axis === 'y') {
       if (delta <= 0) { p.y = s.maxy; if (P.vel.y < 0) P.vel.y = 0; P.onGround = true; P.standing = s; } else { p.y = s.miny - PH; if (P.vel.y > 0) P.vel.y = 0; }
     } else {
-      if (!s.barrier && s.maxy - p.y <= 0.5 && P.vel.y <= 0.5 && !s.breakable) { p.y = s.maxy; P.onGround = true; P.standing = s; continue; }
+      if (!s.barrier && s.maxy - p.y <= 0.5 * bigK() && P.vel.y <= 0.5 && !s.breakable) { p.y = s.maxy; P.onGround = true; P.standing = s; continue; }
       if (axis === 'x') { p.x = delta > 0 ? s.minx - HW - 0.001 : s.maxx + HW + 0.001; P.vel.x = 0; } else { p.z = delta > 0 ? s.minz - HW - 0.001 : s.maxz + HW + 0.001; P.vel.z = 0; }
     }
   }
@@ -447,7 +448,7 @@ function updatePlayer(dt) {
   if (P.standing && P.standing.mover) { p.x += P.standing.mover.dx; p.z += P.standing.mover.dz; }
   const d = moveDir(), hasIn = d.lengthSq() > 0.01;
   const veh = P.vehicle ? VEH[P.vehicle] : null;
-  let speed = 18; if (P.sprintOn && hasAbility('sprint')) speed = 29; if (P.fly) speed = 19; if (G.ex) speed *= G.ex.speedMul(); if (veh && !P.fly) speed = veh.speed * (P.sprintOn ? 1.18 : 1);
+  let speed = 18; if (P.sprintOn && hasAbility('sprint')) speed = 29; if (P.fly) speed = 19; if (G.ex) speed *= G.ex.speedMul(); if (!veh) speed *= Math.pow(bigK(), 0.85); if (veh && !P.fly) speed = veh.speed * (P.sprintOn ? 1.18 : 1);
   const inMud = P.onGround && !P.standing && w.mudZones.some((m) => Math.hypot(p.x - m.x, p.z - m.z) < m.r);
   if (inMud) { speed *= 0.5; if (Math.hypot(v.x, v.z) > 1 && Math.random() < 0.2) FX.spawn(p.x + rand(-0.3, 0.3), p.y + 0.15, p.z + rand(-0.3, 0.3), rand(-1, 1), rand(1, 3), rand(-1, 1), 0x6b4a2e, 0.22, 0.5, 8); if (G.time - (G.mudMsg || -99) > 8) { G.mudMsg = G.time; G.ui.toast('🟤 Çamur çukuru! Burada yavaşlarsın.'); } }
   const ice = P.onGround && ((P.standing && P.standing.type === 'ice') || (!P.standing && P.groundIce));
@@ -481,7 +482,7 @@ function updatePlayer(dt) {
   const near = w.solids;
   collideAxis('x', v.x * dt, near); collideAxis('z', v.z * dt, near); collideAxis('y', v.y * dt - (wasGround && v.y <= 0 ? 0.04 : 0), near);
   if (P.fly && P.onGround) P.fly = false;
-  if (P.onGround && !wasGround && P.vel.y <= 0) { P.squash = 0.6; Sfx.play('land'); FX.burst(p.x, p.y + 0.1, p.z, 0xffffff, 3, 2, 0.2, 0.35, 2, 0.3); }
+  if (P.onGround && !wasGround && P.vel.y <= 0) { if (bigK() > 2.5) G.shake = Math.max(G.shake || 0, Math.min(0.9, bigK() * 0.09)); P.squash = 0.6; Sfx.play('land'); FX.burst(p.x, p.y + 0.1, p.z, 0xffffff, 3, 2, 0.2, 0.35, 2, 0.3); }
   if (P.standing && P.standing.crumble && P.standing.crumble.state === 'idle') { P.standing.crumble.state = 'shake'; P.standing.crumble.t = 0; }
   if (P.standing && P.standing.crumble && P.standing.crumble.state === 'shake') { /* devam eder */ }
   if (p.y < w.minY) { G.ui.toast('💦 Suya düştün! Sorun değil.'); respawn(false); p.y = w.minY + 100; }
@@ -656,7 +657,7 @@ function updatePlayerVisual(dt) {
 /* ---------- Kamera ---------- */
 function snapCamera() { cam.target.set(P.pos.x, P.pos.y + 1.4 * charSize(), P.pos.z); placeCamera(1); }
 function placeCamera(k) {
-  const cp = Math.cos(cam.pitch), want = new T.Vector3(cam.target.x + Math.sin(cam.yaw) * cp * cam.dist, cam.target.y + Math.sin(cam.pitch) * cam.dist, cam.target.z + Math.cos(cam.yaw) * cp * cam.dist);
+  const cp = Math.cos(cam.pitch), cd = cam.dist * Math.pow(bigK(), 0.9), want = new T.Vector3(cam.target.x + Math.sin(cam.yaw) * cp * cd, cam.target.y + Math.sin(cam.pitch) * cd, cam.target.z + Math.cos(cam.yaw) * cp * cd);
   if (G.world && G.world.groundAt) want.y = Math.max(want.y, G.world.groundAt(want.x, want.z) + 1.2);
   cam.pos.lerp(want, k); camera.position.copy(cam.pos);
   if (G.shake > 0) { camera.position.x += rand(-1, 1) * G.shake * 0.3; camera.position.y += rand(-1, 1) * G.shake * 0.3; }

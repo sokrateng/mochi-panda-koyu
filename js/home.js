@@ -6,11 +6,10 @@ const HOME_PAL = {
   door: { blue: 0x4aa8ff, red: 0xe05555, yellow: 0xf4c430, green: 0x4cc76a, purple: 0xa56bff },
 };
 const HOME_KIND = { wall: '🧱 Duvar', roof: '🏠 Çatı', door: '🚪 Kapı' };
-const HOME_STAGES = [{ name: 'Temel', icon: '🪨', wood: 6 }, { name: 'Duvarlar', icon: '🧱', wood: 12 }, { name: 'Çatı', icon: '🏠', wood: 8 }, { name: '2. Kat', icon: '🪜', wood: 14 }, { name: '3. Kat', icon: '🏰', wood: 18 }];
+const HOME_STAGES = [{ name: 'Temel', icon: '🪨', wood: 6 }, { name: 'Duvarlar', icon: '🧱', wood: 12 }, { name: 'Çatı', icon: '🏠', wood: 8 }].concat(Array.from({ length: 9 }, (_, i) => ({ name: `${i + 2}. Kat`, icon: i % 3 === 0 ? '🪜' : i % 3 === 1 ? '🏰' : '🏢', wood: 14 + i * 4 })));
 const HOME_PLOTS = [
-  { name: 'Güneş Bahçesi', x: -60, z: 36 }, { name: 'Çiçek Tepesi', x: -72, z: -24 }, { name: 'Göl Kıyısı', x: -46, z: -66 },
-  { name: 'Doğu Vadisi', x: 62, z: 36 }, { name: 'Kızıl Tepe', x: 72, z: -24 }, { name: 'Taş Ocağı', x: 46, z: -66 },
-  { name: 'Kuzey Ovası', x: 0, z: 76 }, { name: 'Uzak Vadi', x: -108, z: 14 }, { name: 'Doğu Yaylası', x: 108, z: 14 },
+  { name: 'Güneş Bahçesi', x: -100, z: 70 }, { name: 'Çiçek Tepesi', x: -100, z: 0 }, { name: 'Göl Kıyısı', x: -100, z: -70 },
+  { name: 'Kuzey Ovası', x: 0, z: 115 }, { name: 'Güney Tepesi', x: 0, z: -115 }, { name: 'Uzak Vadi', x: -175, z: 0 },
 ];
 const HOME_ITEMS = {
   bed: { name: 'Yatak', icon: '🛏️', wood: 4 }, sofa: { name: 'Koltuk', icon: '🛋️', wood: 3 }, table: { name: 'Masa', icon: '🍽️', wood: 2 },
@@ -25,13 +24,13 @@ const FOODS = {
   kebab:  { name: 'Şiş Kebap',       icon: '🍢', price: 10, en: 22, boost: 45, time: 4 },
 };
 const Home = (Ex.home = {
-  O: { x: -52, z: 38 }, HX: 10, HZ: 7.5, FY: 0.3, FH: 3.55, Y: { cx: -46, cz: 38, hx: 24, hz: 18 },
+  O: { x: -52, z: 38 }, HX: 20, HZ: 15, FY: 0.3, FH: 3.55, Y: { cx: -46, cz: 38, hx: 40, hz: 32 },
   fire: { x: -39, z: 32 }, grill: { x: -37, z: 45 }, bench: { x: -46, z: 28 }, plot: 0,
   w: null, solids: [], itx: [], seats: [], trees: [], grp: null, roof: null, wallMat: null, gate: null, chopCd: 0, grillT: 0, campT: 0, cook: null, party: null,
 });
 Home.setPlot = (i) => {
   const p = HOME_PLOTS[i] || HOME_PLOTS[0], cx = p.x, cz = p.z; Home.plot = HOME_PLOTS[i] ? i : 0;
-  Home.Y = { cx, cz, hx: 24, hz: 18 }; Home.O = { x: cx - 8, z: cz }; Home.fire = { x: cx + 9, z: cz - 8 }; Home.grill = { x: cx + 11, z: cz + 9 }; Home.bench = { x: cx, z: cz - 13 };
+  Home.Y = { cx, cz, hx: 40, hz: 32 }; Home.O = { x: cx - 16, z: cz }; Home.fire = { x: cx + 15, z: cz - 15 }; Home.grill = { x: cx + 19, z: cz + 17 }; Home.bench = { x: cx - 2, z: cz - 25 };
 };
 Home.setPlot(0);
 Ex.mods.push(Home);
@@ -110,7 +109,7 @@ Home.buildYard = (w) => {
   Home.gate = fenceRect(w, Y.cx, Y.cz, Y.hx, Y.hz, gw);
   addSign(w, Y.cx + Y.hx + 2.2, 0, Y.cz - 3.4, '🔒'); Home.signG = w.signs[w.signs.length - 1];
   /* ağaçlar */
-  [[-19, -13, 1.15], [-12, -14, 1.0], [-19, 13, 1.1], [-12, 14, 1.05], [0, 14.5, 1.0], [6, -15, 1.1], [14, -14.5, 1.0], [20, -4, 0.95], [20, 5, 1.05], [-22, 0, 1.0], [17, 14, 1.1], [-4, -15, 1.0]].forEach(([x, z, s]) => chopTree(w, Y.cx + x, Y.cz + z, s));
+  [[-38, -26, 1.15], [-24, -28, 1.0], [-38, 26, 1.1], [-24, 28, 1.05], [0, 29, 1.0], [12, -30, 1.1], [28, -29, 1.0], [37, -10, 0.95], [37, 12, 1.05], [-39, 0, 1.0], [34, 27, 1.1], [-8, -30, 1.0], [-30, 30, 1.0], [20, 29, 1.1]].forEach(([x, z, s]) => chopTree(w, Y.cx + x, Y.cz + z, s));
   /* patika taşları: kapıdan eve */
   const pathM = hm(0xd6c3a0); for (let x = Y.cx + Y.hx - 1; x > Home.O.x + Home.HX + 0.5; x -= 1.6) { const st = mesh(geo('cyl', 0.62, 0.66, 0.08, 9), pathM, x, 0.04, Home.O.z + Math.sin(x * 2) * 0.18); st.receiveShadow = true; w.group.add(st); }
   /* mangal */
@@ -181,9 +180,9 @@ Home.rebuild = () => {
         const lf = gAdd(g, dm, HX + 0.9, FY + 1.2, -1.75, 1.3, 2.4, 0.1); lf.rotation.y = 0.5; g.add(mesh(geo('sph', 0.07, 6, 5), hm(0xffd23f), HX + 1.3, FY + 1.2, -1.5));
       } else {
         wall(HX, 0, Tk, 2 * HZ + Tk, y0, y1);
-        [-3.4, 3.4].forEach((z) => { gAdd(g, fm, HX + 0.19, y0 + 1.8, z, 0.06, 1.3, 1.7); gAdd(g, glass, HX + 0.23, y0 + 1.8, z, 0.04, 1.05, 1.45); });
+        [-10, -5, 5, 10].forEach((z) => { gAdd(g, fm, HX + 0.19, y0 + 1.8, z, 0.06, 1.3, 1.7); gAdd(g, glass, HX + 0.23, y0 + 1.8, z, 0.04, 1.05, 1.45); });
       }
-      [-HX + 2.1, -HX / 3, HX / 3, HX - 2.1].flatMap((x) => [[x, -HZ], [x, HZ]]).forEach(([x, z]) => { const sd = z < 0 ? -1 : 1; gAdd(g, fm, x, y0 + 1.8, z + sd * 0.19, 1.7, 1.3, 0.06); gAdd(g, glass, x, y0 + 1.8, z + sd * 0.23, 1.45, 1.05, 0.04); gAdd(g, fm, x, y0 + 1.8, z + sd * 0.26, 0.06, 1.05, 0.04); });
+      Array.from({ length: 8 }, (_, k) => -HX + 3 + (k * (2 * HX - 6)) / 7).flatMap((x) => [[x, -HZ], [x, HZ]]).forEach(([x, z]) => { const sd = z < 0 ? -1 : 1; gAdd(g, fm, x, y0 + 1.8, z + sd * 0.19, 1.7, 1.3, 0.06); gAdd(g, glass, x, y0 + 1.8, z + sd * 0.23, 1.45, 1.05, 0.04); gAdd(g, fm, x, y0 + 1.8, z + sd * 0.26, 0.06, 1.05, 0.04); });
       gAdd(g, fm, -HX - 0.19, y0 + 1.8, 0, 0.06, 1.3, 1.7); gAdd(g, glass, -HX - 0.23, y0 + 1.8, 0, 0.04, 1.05, 1.45);
     }
     /* katlar arası döşeme (merdiven boşluklu) ve merdivenler */
@@ -201,7 +200,7 @@ Home.rebuild = () => {
   }
   if (st >= 3) {
     const roof = new T.Group(); roof.position.y = Ly(floors - 1) + WH; g.add(roof), Home.roof = roof;
-    const rm = new T.MeshStandardMaterial({ color: roofC, roughness: 0.8, flatShading: true }), body = mesh(geo('cone', 1, 1, 4), rm, 0, 1.75, 0); body.rotation.y = Math.PI / 4; body.scale.set((2 * HX + 1.9) / 2 / 0.7071, 3.5, (2 * HZ + 1.9) / 2 / 0.7071); body.castShadow = true; roof.add(body);
+    const rm = new T.MeshStandardMaterial({ color: roofC, roughness: 0.8, flatShading: true }), body = mesh(geo('cone', 1, 1, 4), rm, 0, 1.75, 0); body.rotation.y = Math.PI / 4; body.scale.set((2 * HX + 1.9) / 2 / 0.7071, 7, (2 * HZ + 1.9) / 2 / 0.7071); body.position.y = 3.5; body.castShadow = true; roof.add(body);
     const ch = mesh(BOX(), hm(0xa8553c), 3, 2.2, -1.6); ch.scale.set(0.8, 2.2, 0.8); ch.castShadow = true; roof.add(ch); gAdd(roof, hm(0x5b3a2a), 3, 3.38, -1.6, 1.0, 0.14, 1.0);
   }
   /* mobilyalar */
@@ -233,18 +232,20 @@ Home.rebuild = () => {
     /* 2. kat: yatak odası (pijama partisi için iki yatak), 3. kat: teras salonu (iki koltuk) */
     if (floors >= 2) {
       const by = Ly(1);
-      [[-HX + 1.9, -HZ + 2.1], [-HX + 1.9, HZ - 2.1], [-HX + 4.5, -HZ + 2.1], [-HX + 4.5, HZ - 2.1]].forEach(([bx, bz]) => bed(bx, bz, by, by, '🛏️ Yatağa Yat (2. kat)')); rugAt(2.0, 0, by, 0x7fd8ff, 0xffffff); lampAt(HX - 0.75, -1.5, by); pot(HX - 1.3, 1.0, by);
+      [-HX + 1.9, -HX + 4.5, -HX + 9, -HX + 11.6].flatMap((bx) => [[bx, -HZ + 2.1], [bx, HZ - 2.1]]).forEach(([bx, bz]) => bed(bx, bz, by, by, '🛏️ Yatağa Yat (2. kat)')); rugAt(2.0, 0, by, 0x7fd8ff, 0xffffff); lampAt(HX - 0.75, -1.5, by); pot(HX - 1.3, 1.0, by);
     }
     if (floors >= 3) {
       const by = Ly(2);
       sofa(-HX + 2.3, HZ - 1.0, by, false, by); sofa(-HX + 2.3, -HZ + 1.0, by, true, by); sofa(-HX + 5.8, HZ - 1.0, by, false, by); sofa(-HX + 5.8, -HZ + 1.0, by, true, by); rugAt(-3.5, 0, by, 0xffd23f, 0xff8fb1); lampAt(HX - 0.75, -1.5, by); lampAt(-HX + 0.4, 0, by);
+      sofa(-HX + 9.5, HZ - 1.0, by, false, by); sofa(-HX + 9.5, -HZ + 1.0, by, true, by);
       const tb = new T.Group(); tb.position.set(-3.5, by, -0.4); gAdd(tb, wood, 0, 0.7, 0, 1.4, 0.1, 1.0); [[-0.55, -0.35], [0.55, -0.35], [-0.55, 0.35], [0.55, 0.35]].forEach(([x, z]) => gAdd(tb, dark, x, 0.35, z, 0.08, 0.7, 0.08)); shadowAll(tb); g.add(tb); col(-4.25, -2.75, by - 0.5, by + 0.76, -0.95, 0.15);
     }
+    for (let f = 3; f < floors; f++) { const by = Ly(f); rugAt(-HX / 2, 0, by, f % 2 ? 0x7fd8ff : 0xffd23f, 0xffffff); lampAt(HX - 0.75, -1.5, by); lampAt(-HX + 0.4, 0, by); pot(HX - 1.3, 1.0, by); sofa(-HX + 2.3, HZ - 1.0, by, false, by); sofa(-HX + 2.3, -HZ + 1.0, by, true, by); if (f % 2) bed(-HX + 9, -HZ + 2.1, by, by, `🛏️ Yatağa Yat (${f + 1}. kat)`); }
   }
 };
 
 /* ---------- Otur / yat ---------- */
-Home.floors = () => (save.home.stage >= 5 ? 3 : save.home.stage >= 4 ? 2 : 1);
+Home.floors = () => (save.home.stage >= 4 ? Math.min(10, save.home.stage - 2) : 1);
 Home.sitAt = (s) => {
   if (Ex.seat) { Home.stand(); return; }
   Ex.seat = { kind: s.kind, x: s.x, y: s.y, z: s.z, yaw: s.yaw, ex: s.ex, ez: s.ez, t: 0, zz: 0, slept: false }; P.vel.set(0, 0, 0); P.fly = false; P.rolling = 0; P.vehicle = null; P.sprintOn = false;
@@ -337,7 +338,7 @@ Home.houseParty = (h) => {
   const ctr = tw(0, 0.5), pads = fr.map((f, i) => { const a = (i / fr.length) * 6.283 + 0.4, p = tw(Math.cos(a) * 2.6, 0.5 + Math.sin(a) * 2.0); return { x: p.x, z: p.z }; });
   const cush = [], cols = [0xff8fb1, 0xffd23f, 0x7fd8ff, 0xa6e36f, 0xc89bff, 0xffa05c];
   pads.forEach((p, i) => { const pd = mesh(geo('cyl', 0.5, 0.54, 0.16, 12), hm(cols[i % 6]), p.x, 0.17, p.z); w.group.add(pd); cush.push(pd); });
-  Home.startParty({ fr, pads, center: ctr, spawn: tw(0, 10.5), y: 0.17, cush, label: `${FRIENDS[fid].name}'in evinde` });
+  Home.startParty({ fr, pads, center: ctr, spawn: tw(0, (G.fh ? G.fh.HZ : 6.5) + 5), y: 0.17, cush, label: `${FRIENDS[fid].name}'in evinde` });
 };
 Home.startParty = (site) => {
   if (!site) {
@@ -391,7 +392,7 @@ Ex.acts.hbuild = () => {
   const H = save.home, s = HOME_STAGES[H.stage]; if (!s) return; if (save.wood < s.wood) { G.ui.toast(`🪵 ${s.wood} odun lazım (sende ${save.wood}).`); return; }
   Home.setWood(save.wood - s.wood); H.stage++; queueSave(); Home.rebuild(); Home.openBuild(); Sfx.play('chest'); const O = Home.O;
   celebrate(O.x, 1, O.z, H.stage >= 3, H.stage === 3 ? 'Evim hazır! 🏡' : `${s.name} tamam! 🔨`); FX.burst(O.x, 1.5, O.z, [0xc9924e, 0xe0b074, 0xffffff], 24, 6, 0.25, 0.8, 6, 3);
-  if (H.stage === 3) G.ui.toast('🏡 Evin hazır! Kamp ateşini yakıp pijama partisi yapabilirsin. İstersen 2. ve 3. kat da ekleyebilirsin!', 'gold'); if (H.stage === 4) G.ui.toast('🪜 2. kat hazır: iki yataklı yatak odası!', 'gold'); if (H.stage === 5) G.ui.toast('🏰 3 katlı evin tamam! En üstte teras salonu var.', 'gold');
+  if (H.stage === 3) G.ui.toast('🏡 Evin hazır! Kamp ateşini yakıp pijama partisi yapabilirsin. İstersen kat ekleyebilirsin: en çok 10 kat!', 'gold'); if (H.stage >= 4) G.ui.toast(H.stage === 12 ? '🏙️ 10 katlı dev evin tamam! En üstte manzara var.' : `🪜 ${H.stage - 2}. kat hazır!`, 'gold');
 };
 Ex.acts.hcolor = (d) => { if (!HOME_PAL[d.kind] || !HOME_PAL[d.kind][d.v]) return; save.home[d.kind] = d.v; queueSave(); Home.rebuild(); Home.openBuild(); Sfx.play('click'); };
 Ex.acts.hitem = (d) => {
@@ -441,7 +442,7 @@ Home.movePlot = (i) => {
   if (!Ex.isOpen('home')) { G.ui.toast('🔒 Ev arsası: 2 arkadaşını kurtarınca açılır!'); return; }
   if (plotBusy(i)) { G.ui.toast('🏡 Bu arsada arkadaşının evi var, başka arsa seç!'); return; }
   save.home.plot = i; queueSave(); G.ui.toast(`📍 Evin artık ${p.name} arsasında!`, 'gold');
-  G.loadWorld('village', { pos: { x: p.x + 21, y: 3, z: p.z } });
+  G.loadWorld('village', { pos: { x: p.x + 44, y: 3, z: p.z } });
 };
 Ex.acts.hplot = (d) => { closeScreen(); Home.movePlot(+d.i); };
 Home.buildMarkers = (w) => {
@@ -456,7 +457,7 @@ Home.buildMarkers = (w) => {
 Home.pubInfo = () => ({ p: save.home.plot || 0, s: save.home.stage | 0, w: save.home.wall, r: save.home.roof, d: save.home.door });
 Home.cleanInfo = (h) => {
   if (!h || typeof h !== 'object') return null; const pick1 = (k, v) => (HOME_PAL[k][v] ? v : Object.keys(HOME_PAL[k])[0]);
-  return { p: clamp(h.p | 0, 0, HOME_PLOTS.length - 1), s: clamp(h.s | 0, 0, 5), w: pick1('wall', h.w), r: pick1('roof', h.r), d: pick1('door', h.d) };
+  return { p: clamp(h.p | 0, 0, HOME_PLOTS.length - 1), s: clamp(h.s | 0, 0, 12), w: pick1('wall', h.w), r: pick1('roof', h.r), d: pick1('door', h.d) };
 };
 Home.ghosts = new Map();
 Home.clearGhosts = () => { Home.ghosts.forEach((g) => { if (g.label) Labels.remove(g.label); }); Home.ghosts = new Map(); };
@@ -466,7 +467,7 @@ Home.dropGhost = (id) => {
   if (g.label) Labels.remove(g.label); Home.ghosts.delete(id);
 };
 Home.buildGhost = (id, p) => {
-  const w = Home.w, hs = p.hs, pl = HOME_PLOTS[hs.p], O = { x: pl.x - 8, z: pl.z }, HX = Home.HX, HZ = Home.HZ, FY = Home.FY, WH = 3.2, FHt = Home.FH, floors = hs.s >= 5 ? 3 : hs.s >= 4 ? 2 : 1;
+  const w = Home.w, hs = p.hs, pl = HOME_PLOTS[hs.p], O = { x: pl.x - 16, z: pl.z }, HX = Home.HX, HZ = Home.HZ, FY = Home.FY, WH = 3.2, FHt = Home.FH, floors = hs.s >= 4 ? Math.min(10, hs.s - 2) : 1;
   const grp = new T.Group(); grp.position.set(O.x, 0, O.z); w.group.add(grp); const solids = [];
   gAdd(grp, hm(0xc99a5c), 0, FY - 0.2, 0, 2 * HX + 0.9, 0.4, 2 * HZ + 0.9);
   let top = FY + 0.5;

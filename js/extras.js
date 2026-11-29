@@ -39,7 +39,8 @@ Ex.REGIONS = [
   { id: 'village', icon: '🏘️', name: 'Panda Köyü', world: 'village', open: () => true, need: 'Baştan açık' },
   { id: 'w1', icon: '🎋', name: 'Bambu Ormanı', world: 'w1', open: () => true, need: 'Baştan açık' },
   { id: 'arena', icon: '🏁', name: 'Yarış Arenası', world: 'arena', mapIn: 'village', x: 30, z: 40, tp: { x: 30, z: 34 }, open: need(1), need: '1 arkadaş kurtar' },
-  { id: 'home', icon: '🏡', name: 'Ev Arsası ve Mangal Bahçesi', world: 'village', get x() { return Ex.home.Y.cx; }, get z() { return Ex.home.Y.cz; }, r: 17, get tp() { return { x: Ex.home.Y.cx + 21, z: Ex.home.Y.cz }; }, open: need(2), need: '2 arkadaş kurtar' },
+  { id: 'home', icon: '🏡', name: 'Ev Arsası ve Mangal Bahçesi', world: 'village', get x() { return Ex.home.Y.cx; }, get z() { return Ex.home.Y.cz; }, r: 40, get tp() { return { x: Ex.home.Y.cx + 44, z: Ex.home.Y.cz }; }, open: need(2), need: '2 arkadaş kurtar' },
+  { id: 'park', icon: '🎡', name: 'Oyun Parkı', world: 'village', x: 160, z: 20, r: 120, tp: { x: 66, z: 10 }, open: () => true, need: 'Baştan açık' },
   { id: 'sea', icon: '🏝️', name: 'Deniz Adaları', world: 'sea', open: () => totalRescued() >= 1, need: 'İlk arkadaşını kurtar' },
   { id: 'w2', icon: '🔮', name: 'Gizli Mağara', world: 'w2', open: () => worldDone('w1'), need: 'Bambu Ormanı arkadaşlarını kurtar' },
   { id: 'w3', icon: '🏔️', name: 'Buzul Dağ', world: 'w3', open: () => worldDone('w2'), need: 'Gizli Mağara arkadaşlarını kurtar' },
@@ -237,7 +238,7 @@ Ex.mods.push({
 Ex.mods.push({
   onWorld(w) {
     if (w.id !== 'village') return;
-    const hx = 125, hz = -40, y0 = 0.1;
+    const hx = 245, hz = -40, y0 = 0.1;
     const pier = solid(w, hx + 8, y0 + 0.9, hz, 22, 5, { h: 1.4, type: 'wood' });
     for (let i = 0; i < 6; i++) { const post = mesh(geo('cyl', 0.2, 0.24, 2.4, 6), M(0x6a4222), hx + 2 + i * 3.8, 0.0, hz + 2.8); w.group.add(post); const p2 = mesh(geo('cyl', 0.2, 0.24, 2.4, 6), M(0x6a4222), hx + 2 + i * 3.8, 0.0, hz - 2.8); w.group.add(p2); }
     addPortal(w, hx + 17, y0 + 0.9, hz, 'sea', 0x4ad0ff, 'Deniz Adaları');

@@ -61,3 +61,8 @@ Sonra `http://localhost:3000` adresini aç. 3B kütüphane (three.js) ve PeerJS 
 - **Araçlar:** 6 = Uçan Halı, 7 = Tek Pervaneli Uçak (Boşluk yükselir, C alçaltır). Uçuş enerjisi her modda 1 dakika.
 - Yürüme hızı bir kademe düşürüldü. Köydeki **bütün ağaçlar** kesilebilir.
 - Ev daha geniş; ev arsaları köy merkezine yakın (9 arsa). Dünyalar bitmez: her kurtarılan hayvan bir sonrakini açar (`js/worlds5.js`).
+
+## Güncelleme: dev evler, Oyun Parkı, dev karakter
+- **Evler** 4 kat geniş (her kenar 2 kat) ve **10 katlı**: kendi evin (Yapı Tezgahı'ndan kat kat) ve tüm arkadaş evleri. Köy 380 birime büyüdü; 41 mahalle arsası + 6 ev arsası.
+- **Oyun Parkı** (köyün doğu yarısı, `js/park.js`): trambolinler, mega trambolin, 3 kaydırak, zip-line, salıncaklar, atlıkarınca, dönme dolap, parkur kulesi, top havuzu.
+- **Dev karakter:** Ayarlar > Boyut kaydırıcısı artık %800'e kadar; hazır düğmeler: Dev, Dev Dev, Dev Dev Dev. Hız, zıplama, kamera ve çarpışma boyuta göre büyür.

@@ -157,7 +157,7 @@ const Net = {
       case 'hello': {
         const sid = typeof d.sid === 'string' ? d.sid.slice(0, 16) : '';
         if (sid) for (const [oid, op] of [...this.players]) if (oid !== d.id && op.sid === sid) { this.dropPlayer(oid, true); if (this.isHost) this.conns.forEach((c) => c.open && c.send({ t: 'bye', id: oid })); }
-        this.upsert(d.id, { name: cleanName(d.name), equip: cleanEquip(d.equip), w: String(d.w), v: d.v ? 1 : 0, sid, sz: clamp(Number(d.sz) || 1, 0.6, 1.5), vs: cleanVs(d.vc, d.vz), hs: G.ex && G.ex.home ? G.ex.home.cleanInfo(d.hs) : null }); break; }
+        this.upsert(d.id, { name: cleanName(d.name), equip: cleanEquip(d.equip), w: String(d.w), v: d.v ? 1 : 0, sid, sz: clamp(Number(d.sz) || 1, 0.6, 8), vs: cleanVs(d.vc, d.vz), hs: G.ex && G.ex.home ? G.ex.home.cleanInfo(d.hs) : null }); break; }
       case 'chat': { const p = this.players.get(d.id), text = cleanChat(d.m); if (p && text && save.settings.chat) { G.ui.chatLine(p.name, text); if (p.mesh) Labels.temp(text, 'bubble', (v) => v.set(p.mesh.position.x, p.mesh.position.y + 3.1, p.mesh.position.z), 5); } break; }
       case 'away': { const p = this.players.get(d.id); if (p) { p.away = !!d.a; this.refreshLabel(p); } break; }
       case 'st': {
