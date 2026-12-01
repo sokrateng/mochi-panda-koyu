@@ -153,7 +153,7 @@ Home.rebuild = () => {
   const H = save.home, st = H.stage, O = Home.O, HX = Home.HX, HZ = Home.HZ, FY = Home.FY, Tk = 0.35, g = new T.Group(); g.position.set(O.x, 0, O.z); Home.grp = g; w.group.add(g);
   const wallC = HOME_PAL.wall[H.wall] || 0xfff0d6, roofC = HOME_PAL.roof[H.roof] || 0xd9534f, doorC = HOME_PAL.door[H.door] || 0x4aa8ff;
   const col = (lx0, lx1, y0, y1, lz0, lz1) => aabb(w, Home.solids, O.x + lx0, O.x + lx1, y0, y1, O.z + lz0, O.z + lz1);
-  Home.roof = null; Home.wallMat = null;
+  Home.roof = null; Home.wallMat = null; Home.tag = null;
   if (st < 1) {
     [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => { g.add(mesh(geo('cyl', 0.07, 0.07, 1.4, 5), hm(0xb98550), sx * HX, 0.7, sz * HZ)); const fl = mesh(geo('cone', 0.25, 0.4, 3), hm(0xff6f61), sx * HX + 0.25, 1.3, sz * HZ); fl.rotation.z = -Math.PI / 2; g.add(fl); });
     [[0, -HZ, 2 * HX, 0.08], [0, HZ, 2 * HX, 0.08]].forEach(([x, z, l]) => gAdd(g, hm(0xf2e3b0), x, 0.04, z, l, 0.05, 0.12)); [[-HX, 0], [HX, 0]].forEach(([x, z]) => gAdd(g, hm(0xf2e3b0), x, 0.04, z, 0.12, 0.05, 2 * HZ));
@@ -169,6 +169,7 @@ Home.rebuild = () => {
   const floors = Home.floors(), WH = Home.WH, WY = 4.4, FHt = Home.FH, Ly = (f) => FY + f * FHt;
   if (st >= 2) {
     const wm = new T.MeshStandardMaterial({ color: wallC, roughness: 0.85, transparent: true }); Home.wallMat = wm; Home.wallOp = 1;
+    if (typeof fhTag === 'function') { Home.tag = fhTag("🐼 Mochi'nin Evi", doorC); Home.tagY = FY + 5.2; Home.tag.position.set(HX + 1.2, Home.tagY, 0); g.add(Home.tag); }
     const fm = hm(0xffffff), glass = new T.MeshStandardMaterial({ color: 0xbfe6ff, emissive: 0x3a6a88, emissiveIntensity: 0.35, roughness: 0.1, metalness: 0.3 }), dm = hm(doorC);
     const wall = (cx, cz, sx, sz, y0 = FY, y1 = FY + WH) => { const b = mesh(BOX(), wm, cx, (y0 + y1) / 2, cz); b.scale.set(sx, y1 - y0, sz); b.castShadow = true; b.receiveShadow = true; g.add(b); col(cx - sx / 2, cx + sx / 2, y0, y1, cz - sz / 2, cz + sz / 2); };
     for (let f = 0; f < floors; f++) {
@@ -418,6 +419,7 @@ Home.onWorld = (w) => {
   if (Net.active) Net.send(Net.hello());
 };
 Home.update = (dt) => {
+  if (Home.tag) { const t = G.time, k = 1 + Math.sin(t * 3) * 0.05; Home.tag.position.y = Home.tagY + Math.sin(t * 2) * 0.45; Home.tag.scale.set(8 * k, 2.5 * k, 1); Home.tag.material.rotation = Math.sin(t * 1.6) * 0.05; }
   const w = Home.w; if (!w || w !== G.world) return;
   const open = Ex.isOpen('home'), gt = Home.gate; gt.t = lerp(gt.t, open ? 1 : 0, Math.min(1, dt * 3));
   gt.leaves.forEach(({ p, s }) => { p.rotation.y = s * gt.t * 1.65; }); gt.lock.visible = !open; gt.block.active = !open;
