@@ -109,7 +109,7 @@ const DIFFICULTY = {
 /* ---------- Kayıt ---------- */
 const SAVE_KEY = 'mochi_panda_koyu_kayit_v1';
 const defaultSave = () => ({
-  v: 1, name: 'Mochi', coins: 0, rescued: {}, bossDown: {}, chests: {}, owned: {},
+  v: 1, name: 'Mochi', devId: '', coins: 0, rescued: {}, bossDown: {}, chests: {}, owned: {},
   equip: { hat: 'none', glasses: 'none', scarf: 'none', pack: 'none', trail: 'none', fur: 'classic', outfit: 'none', form: 'panda', pet: 'none' },
   vstyle: { size: 1, color: 'def' },
   stats: { jumps: 0, stomps: 0, coins: 0, rolls: 0, abil: 0, chests: 0, worlds: 0 },

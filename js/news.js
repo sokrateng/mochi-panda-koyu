@@ -3,6 +3,16 @@
 /* Yeni sürüm çıkarken: sadece NEWS'in başına yeni bir kayıt ekle (ver değişince mesaj yeniden görünür). */
 const NEWS = [
   {
+    ver: '1.5', title: 'İstek Kutusu!',
+    hello: 'Merhaba Hira! 🐼 Artık oyunda olmasını istediklerini bize yazabilirsin:',
+    items: [
+      { who: 'kedi', t: 'Miyav! ☰ menüsünde yeni bir 💡 İstekler düğmesi var. Oyuna eklenmesini istediğin her şeyi yaz!' },
+      { who: 'tilki', t: 'Yazdığın her isteğin bir numarası olur. Yapımcı baktı mı, yapıyor mu, hepsini oradan görürsün. 👀🛠️' },
+      { who: 'tavsan', t: 'İsteğin yapılınca ekranda kocaman bir kutlama çıkar! Beğendiysen 😍 diyebilirsin. 🎉' },
+    ],
+    bye: 'Hayal et, yaz, oyunda gör! 🌈',
+  },
+  {
     ver: '1.4', title: 'Dev Evler ve Oyun Parkı!',
     hello: 'Merhaba Hira! 🐼 Mochi\'nin köyünde yepyeni şeyler var:',
     items: [

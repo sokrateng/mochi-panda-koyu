@@ -81,6 +81,7 @@ const ui = (G.ui = {
       <div class="grid tiles">
         <button class="tile" data-act="map"><span class="e">🗺️</span>Harita</button>
         <button class="tile" data-act="newsall"><span class="e">📰</span>Yenilikler</button>
+        <button class="tile" data-act="wishopen"><span class="e">💡</span>İstekler${typeof Wish !== 'undefined' && Wish.unread ? '<i class="dotbadge"></i>' : ''}</button>
         <button class="tile" data-act="quests"><span class="e">📋</span>Günlük Görevler</button>
         <button class="tile" data-act="wardrobe"><span class="e">👗</span>Gardırop</button>
         <button class="tile" data-act="mp"><span class="e">🤝</span>Arkadaşla Oyna</button>
@@ -221,7 +222,7 @@ scrEl.addEventListener('change', (e) => { if (e.target.id === 'nameIn') { save.n
 function showTitle() {
   const has = rescuedCount() > 0 || save.coins > 0;
   showScreen(`<div class="panel title"><h1 class="logo">Mochi<small>Panda Köyü Macerası</small></h1><div class="stack">
-    <button class="btn sun" data-act="play">▶ ${has ? 'Devam Et' : 'Oyna'}</button><button class="btn sky" data-act="mp">🤝 Arkadaşla Oyna</button><button class="btn ghost" data-act="savepanel">💾 Kayıt</button><button class="btn ghost" data-act="newsall">📰 Yenilikler</button></div>${Ex.diffHtml()}</div>`, 'title', 'clear');
+    <button class="btn sun" data-act="play">▶ ${has ? 'Devam Et' : 'Oyna'}</button><button class="btn sky" data-act="mp">🤝 Arkadaşla Oyna</button><button class="btn ghost" data-act="savepanel">💾 Kayıt</button><button class="btn ghost" data-act="newsall">📰 Yenilikler</button><button class="btn ghost" data-act="wishopen">💡 İstekler</button></div>${Ex.diffHtml()}</div>`, 'title', 'clear');
 }
 function startPlaying() {
   Sfx.init(); G.mode = 'play'; closeScreen(); $('hud').classList.remove('hidden'); if (isTouch) $('touch').classList.remove('hidden');

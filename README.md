@@ -70,3 +70,11 @@ Sonra `http://localhost:3000` adresini aç. 3B kütüphane (three.js) ve PeerJS 
 ## Yenilikler penceresi
 `js/news.js` içindeki `NEWS` listesinin başına yeni bir kayıt (`ver`, `title`, `items`) eklenirse, oyuncuya yeni sürümde bir kez görsel bir "Yeni Sürüm" penceresi çıkar. Sürüm numarası aynı kaldıkça tekrar gösterilmez.
 - Birinci kişi bakış: **G** tuşu ya da 👁️ düğmesi.
+
+## İstek Kutusu (oyuncu istekleri) ve Yönetim
+Oyuncu ☰ menüsündeki **💡 İstekler** bölümünden istek yazar; her istek bir numara alır (İST-0007 ve oyuncunun kendi sırası). Yapımcı `/yonetim` sayfasından durumunu işaretler (📨 Yeni → 👀 Baktım → 🛠️ Yapılıyor → 🎉 Yapıldı / 💭 Olmaz), nota ve sürüm yazar. İstek "Yapıldı" olunca oyuncunun ekranında animasyonlu kutlama çıkar, "Beğendin mi? 😍 👍 🤔" diye sorulur.
+
+- Sunucu tarafı: `api/istek.js` (oyuncu), `api/yonetim.js` (yapımcı), `api/_lib.js` (ortak). Vercel işlevleri; veri Upstash Redis'te.
+- Oyuncular anonim bir cihaz koduyla tanınır (kayıt koduyla taşınır). İstekleri sadece yazan oyuncu ve yapımcı görür. Günde 5 istek sınırı; link, telefon ve kaba kelimeler engellenir.
+- **Kurulum (bir kez):** Vercel projesi > *Storage* > Upstash Redis oluştur ve projeye bağla (KV_REST_API_URL / KV_REST_API_TOKEN otomatik eklenir). *Settings > Environment Variables* > `ADMIN_PASSWORD` ekle (yapımcı şifresi, depoya yazılmaz). Sonra *Redeploy*.
+- Yerelde `node serve.mjs`: istekler bellekte tutulur, yönetim şifresi `deneme` olur.
