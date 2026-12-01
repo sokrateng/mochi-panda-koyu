@@ -39,7 +39,7 @@ Wish.html = () => {
       <p class="wtxt">${r.emoji ? esc(r.emoji) + ' ' : ''}${esc(r.text)}</p><div class="wst"><span class="wchip">${st.i} ${st.t}${r.status === 'done' && r.ver ? ' • Sürüm ' + esc(r.ver) : ''}</span>${steps}</div>
       ${r.note ? `<div class="wnote">💬 Yapımcı: ${esc(r.note)}</div>` : ''}${fb}</div>`;
   }).join('');
-  return `<div class="panel wishpanel">${closeBtn}<h2>💡 İstekler</h2>${tabs}${body}</div>`;
+  return `<div class="panel wishpanel">${closeBtn}<h2>💡 İstekler</h2>${tabs}${body}<div class="admlink"><a href="/yonetim" target="_blank" rel="noopener">🔐 Yapımcı girişi</a></div></div>`;
 };
 Wish.render = () => { if (Scr.open && Scr.kind === 'wish') { const t = $('wishText'), keep = t ? t.selectionStart : 0; showScreen(Wish.html(), 'wish'); const n = $('wishText'); if (n && t) { n.focus(); n.setSelectionRange(keep, keep); } } };
 Wish.open = (tab) => {
