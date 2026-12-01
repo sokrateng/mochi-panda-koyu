@@ -3,6 +3,16 @@
 /* Yeni sürüm çıkarken: sadece NEWS'in başına yeni bir kayıt ekle (ver değişince mesaj yeniden görünür). */
 const NEWS = [
   {
+    ver: '1.6', title: 'Axolotl Geldi!',
+    hello: 'Merhaba Hira! 🐼 İstek kutusuna gelen ilk isteğin yapıldı:',
+    items: [
+      { who: 'axolotl', t: 'Selam! Ben Axo, bir axolotlum! 🦎 Deniz Adaları\'nın ortasındaki adada kafeste bekliyorum. Beni kurtar!' },
+      { who: 'kedi', t: 'Miyav! Hem suda hem karada gezebilir. Pembe solungaçlarına bak, çok tatlı! 💗' },
+      { who: 'tilki', t: 'Sen de bir istek yaz, belki bir sonraki yeni arkadaş senin hayalin olur! 💡' },
+    ],
+    bye: 'Hayal et, yaz, oyunda gör! 🌈',
+  },
+  {
     ver: '1.5', title: 'İstek Kutusu!',
     hello: 'Merhaba Hira! 🐼 Artık oyunda olmasını istediklerini bize yazabilirsin:',
     items: [
@@ -77,6 +87,7 @@ News.face = (kind) => {
   if (a.ear === 'long') ears = `<ellipse cx="-12" cy="-36" rx="7" ry="20" fill="${b}" stroke="#0002"/><ellipse cx="12" cy="-36" rx="7" ry="20" fill="${b}" stroke="#0002"/><ellipse cx="-12" cy="-36" rx="3.5" ry="14" fill="${inn}"/><ellipse cx="12" cy="-36" rx="3.5" ry="14" fill="${inn}"/>`;
   else if (a.ear === 'round') ears = `<circle cx="-23" cy="-22" r="11" fill="${b}" stroke="#0002"/><circle cx="23" cy="-22" r="11" fill="${b}" stroke="#0002"/><circle cx="-23" cy="-22" r="6" fill="${inn}"/><circle cx="23" cy="-22" r="6" fill="${inn}"/>`;
   else if (a.ear === 'point') ears = `<path d="M-30 -14 L-22 -42 L-8 -24Z" fill="${b}" stroke="#0002"/><path d="M30 -14 L22 -42 L8 -24Z" fill="${b}" stroke="#0002"/><path d="M-25 -22 L-22 -36 L-15 -26Z" fill="${tip === b ? inn : tip}"/><path d="M25 -22 L22 -36 L15 -26Z" fill="${tip === b ? inn : tip}"/>`;
+  if (a.ear === 'gill') ears = [-1, 1].map((s) => [-14, 0, 14].map((y) => `<path d="M${s * 24} ${-6 + y * 0.6} L${s * 42} ${-12 + y} L${s * 26} ${2 + y * 0.6}Z" fill="${inn}" stroke="#0002"/>`).join('')).join('');
   const stripes = a.stripes ? [-12, 0, 12].map((x) => `<line x1="${x}" y1="-30" x2="${x * 0.8}" y2="-17" stroke="${hexc(a.stripes)}" stroke-width="4" stroke-linecap="round"/>`).join('') : '';
   const shell = a.shell ? `<ellipse cy="-22" rx="26" ry="14" fill="${hexc(a.shell)}"/><circle cx="-10" cy="-24" r="4" fill="#0003"/><circle cx="10" cy="-24" r="4" fill="#0003"/><circle cy="-30" r="4" fill="#0003"/>` : '';
   return `<svg viewBox="-40 -46 80 88" class="nface">${ears}<circle r="31" fill="${b}" stroke="#0002" stroke-width="2"/>${shell}${stripes}<ellipse cy="12" rx="17" ry="12" fill="${muz}"/><circle cx="-11" cy="-3" r="6.5" fill="#fff"/><circle cx="11" cy="-3" r="6.5" fill="#fff"/><circle cx="-10" cy="-2" r="3.6" fill="#1b1b22"/><circle cx="12" cy="-2" r="3.6" fill="#1b1b22"/><circle cx="-9" cy="-3.4" r="1.2" fill="#fff"/><circle cx="13" cy="-3.4" r="1.2" fill="#fff"/><ellipse cy="6" rx="4.5" ry="3.2" fill="${nose}"/><path d="M-8 14 Q0 22 8 14" fill="none" stroke="#2b2023" stroke-width="2.2" stroke-linecap="round"/><circle cx="-21" cy="8" r="5" fill="#ff9db4" opacity=".6"/><circle cx="21" cy="8" r="5" fill="#ff9db4" opacity=".6"/></svg>`;

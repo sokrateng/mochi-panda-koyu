@@ -212,6 +212,7 @@ function makeCreature(kind) {
     if (c.ear === 'long') { const e = mesh(geo('sph', 0.12, 8, 6), mB, s * 0.17, 0.62, -0.04); e.scale.set(1, 3.1, 0.55); e.rotation.z = s * 0.15; head.add(e); const i2 = mesh(geo('sph', 0.07, 6, 6), M(c.earIn), s * 0.17, 0.62, 0.02); i2.scale.set(0.8, 3, 0.4); i2.rotation.z = s * 0.15; head.add(i2); }
     if (c.ear === 'round') { head.add(mesh(geo('sph', 0.17, 8, 6), mB, s * 0.32, 0.36, -0.04)); head.add(mesh(geo('sph', 0.1, 6, 6), M(c.earIn), s * 0.32, 0.36, 0.06)); }
     if (c.ear === 'point') { const e = mesh(geo('cone', 0.16, 0.36, 4), c.earTip ? M(c.body) : mB, s * 0.25, 0.46, -0.02); e.rotation.z = -s * 0.15; head.add(e); if (c.earTip) head.add(mesh(geo('cone', 0.09, 0.15, 4), M(c.earTip), s * 0.27, 0.62, -0.02)); }
+    if (c.ear === 'gill') for (let q = -1; q <= 1; q++) { const gl = mesh(geo('cone', 0.05, 0.34, 5), M(c.earIn), s * 0.4, 0.1 + q * 0.15, -0.02); gl.rotation.z = -s * (1.25 + q * 0.28); head.add(gl); }
     if (c.whiskers) { for (let k = -1; k <= 1; k += 2) { const w = mesh(geo('box', 0.3, 0.012, 0.012), M(0xffffff), s * 0.3, -0.07 + k * 0.04, r * 0.9); w.rotation.z = s * k * 0.15; head.add(w); } }
     inner.add(mesh(geo('sph', 0.15, 8, 6), c.shell ? mB : M(c.body), s * 0.28, 0.14, 0.3));
     if (c.shell) inner.add(mesh(geo('sph', 0.13, 8, 6), mB, s * 0.36, 0.14, -0.35));
@@ -224,6 +225,7 @@ function makeCreature(kind) {
   if (c.tail === 'tiny') tail = mesh(geo('sph', 0.1, 8, 6), mB, 0, 0.4, -0.62);
   if (c.tail === 'long') { tail = new T.Group(); const t = mesh(geo('cyl', 0.05, 0.08, 0.95), c.stripes ? mB : M(c.nose), 0, 0, -0.45); t.rotation.x = Math.PI / 2 - 0.5; tail.add(t); tail.position.set(0, 0.45, -0.5); }
   if (c.tail === 'bushy') { tail = new T.Group(); const t = mesh(geo('sph', 0.26, 8, 6), mB, 0, 0, -0.5); t.scale.set(1, 1, 1.9); tail.add(t); tail.add(mesh(geo('sph', 0.2, 8, 6), M(0xffffff), 0, 0, -1.0)); tail.position.set(0, 0.5, -0.5); }
+  if (c.tail === 'fin') { tail = new T.Group(); const t = mesh(geo('sph', 0.22, 8, 6), mB, 0, 0, -0.55); t.scale.set(0.3, 1.0, 2.3); tail.add(t); tail.position.set(0, 0.45, -0.4); }
   if (tail) inner.add(tail);
   if (c.collar) for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; const s = mesh(geo('cone', 0.07, 0.22, 4), M(0xb0b0b8), Math.sin(a) * 0.46, 1.0, Math.cos(a) * 0.46); s.rotation.set(Math.cos(a) * 0.9, 0, -Math.sin(a) * 0.9); inner.add(s); }
   g.scale.setScalar(c.size); g.userData = { inner, head, tail, kind, size: c.size, angry: !!c.angry, phase: Math.random() * 6 };

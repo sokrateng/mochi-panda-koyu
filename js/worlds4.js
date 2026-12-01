@@ -30,6 +30,9 @@ const SEA_DEF = [
   ['unicorn', 'Gökkuşağı', '🦄', 'Sihrimle bile kaçamadım! Sen en iyisisin!', { body: 0xf6eefc, belly: 0xffffff, ear: 'point', earIn: 0xffb6d8, tail: 'bushy', nose: 0xff9db4, snout: 0xf6eefc, size: 1.1 }],
 ];
 SEA_DEF.forEach(([k, name, emoji, line, spec]) => { ANIMALS[k] = spec; FRIENDS[k] = { name, emoji, world: 'sea', bonus: 50, line }; });
+/* İstek İST-0001 (Hira): axolotl! Ana adada, kilitsiz kafeste; karada da dolaşır, köyde evi olur. */
+ANIMALS.axolotl = { body: 0xffb3cf, belly: 0xffe3ee, ear: 'gill', earIn: 0xff5c8a, tail: 'fin', nose: 0xe0507a, snout: 0xffc8dc, size: 1 };
+FRIENDS.axolotl = { name: 'Axo', emoji: '🦎', world: 'sea', bonus: 50, line: 'Suda da karada da seninle! Beni buldun, sağ ol! 💗' };
 WORLD_META.sea = { name: 'Deniz Adaları', music: 'xsky' };
 
 /* ---------- Adaların yerleşimi ---------- */
@@ -65,6 +68,8 @@ function buildSea() {
   addSign(w, -5, 1.0, -8, '🌉 Köprülerden yürüyerek ya da uçarak (F) adalara git. Kafesi bulup arkadaşını kurtar!');
   Sea.w = w; Sea.list = [];
   const tops = (x, z) => w.groundAt(x, z);
+  addCage(w, 'axolotl', 12, tops(12, -10), -10, false); addBeacon(w, 12, 1.0, -10, 0xff9cc8, 30);
+  addSign(w, 9, 1.0, -7, '🦎 Axo burada bekliyor! (Hira\'nın isteği: İST-0001)');
   /* köprüler: üst ada kenarından alt ada kenarına, 2.2 birim aralıklı tahtalar */
   SEA_ISLANDS.slice(1).forEach((isl) => {
     const par = isl.parent < 0 ? A0 : seaIsl(isl.parent), dx = isl.x - par.x, dz = isl.z - par.z, len = Math.hypot(dx, dz), ux = dx / len, uz = dz / len;
