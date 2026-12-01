@@ -320,7 +320,11 @@ function buildVillage() {
   addChest(w, 'vg1', -30, 14, -33); addChest(w, 'vg2', 30, 14, -33); addChest(w, 'vg3', 0, 22, -57);
   coinRing(w, -30, 15.2, -36, 3.5, 8); coinRing(w, 30, 15.2, -36, 3.5, 8); coinRing(w, 0, 23.2, -60, 4.5, 10); addCoin(w, 0, 24.5, -60, true);
   addSign(w, -22, 14, -36, '🪽 Uçarak gelenlere sürpriz sandıklar!');
-  [[-30, 24, -20], [26, 28, -10], [-6, 32, -50], [40, 22, 10], [-45, 26, 10]].forEach(([x, y, z]) => cloud(w, x, y, z, 1.4));
+  [[-30, 24, -20], [26, 28, -10], [-6, 32, -50], [40, 22, 10], [-45, 26, 10]].forEach(([x, y, z]) => {
+    /* bulut evlerin (arkadaş evleri ve Mochi'nin arsası) üstüne/içine girmesin */
+    const homes = (typeof Fh !== 'undefined' ? Fh.plan().map((r) => [r.x, r.z, 26]) : []).concat(typeof HOME_PLOTS !== 'undefined' ? HOME_PLOTS.map((q) => [q.x - 16, q.z, 30]) : []);
+    if (!homes.some(([hx, hz, m]) => Math.abs(x - hx) < m && Math.abs(z - hz) < m)) cloud(w, x, y, z, 1.4);
+  });
   /* enerji balonları: gökteki adalara giden yolda ve köyün üstünde */
   const bc = [0xff5f8d, 0xffd23f, 0x5ec8ff, 0x7ed957, 0xb28bff, 0xff9a3d];
   [[-10, 6, -10], [-18, 9, -18], [-26, 11.5, -27], [-34, 15, -33], [10, 6, -10], [18, 9, -18], [26, 11.5, -27], [34, 15, -33], [0, 8, -24], [0, 13, -40], [0, 18, -52], [-14, 20, -56], [14, 20, -56], [0, 7, 22], [-22, 7, 20], [22, 7, 20], [-42, 6, -4], [42, 6, -4], [-30, 18, -42], [30, 18, -42]].forEach(([x, y, z], i) => addBalloon(w, x, y, z, bc[i % bc.length]));
