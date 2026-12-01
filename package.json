@@ -1,0 +1,9 @@
+{
+  "name": "mochi-panda-koyu",
+  "private": true,
+  "version": "1.5.0",
+  "description": "Mochi'nin Panda Köyü - İstek kutusu API'si için bağımlılıklar",
+  "dependencies": {
+    "redis": "4.7.0"
+  }
+}

@@ -21,7 +21,22 @@ function memCmd(a) {
     default: throw new Error('bilinmeyen komut ' + c);
   }
 }
+/* Normal redis:// bağlantısı (Vercel'in Redis ürünü / Redis Cloud): REDIS_URL */
+const RURL = envFind('REDIS_URL');
+async function rclient() {
+  if (!global.__mochiRedis) {
+    const { createClient } = require('redis');
+    const c = createClient({ url: RURL, socket: { connectTimeout: 5000, reconnectStrategy: (n) => (n > 3 ? new Error('redis') : 200) } });
+    c.on('error', () => { global.__mochiRedis = null; });
+    global.__mochiRedis = c.connect().then(() => c);
+  }
+  return global.__mochiRedis;
+}
 async function db(...args) {
+  if (RURL && !(DB_URL && DB_TOKEN)) {
+    try { const c = await rclient(); return await c.sendCommand(args.map(String)); }
+    catch (e) { global.__mochiRedis = null; throw new Error('db: ' + (e && e.message)); }
+  }
   if (DB_URL && DB_TOKEN) {
     const r = await fetch(DB_URL, { method: 'POST', headers: { Authorization: `Bearer ${DB_TOKEN}`, 'Content-Type': 'application/json' }, body: JSON.stringify(args) });
     const j = await r.json(); if (!r.ok || j.error) throw new Error('db: ' + (j.error || r.status)); return j.result;
