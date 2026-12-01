@@ -25,9 +25,9 @@ main{max-width:860px;margin:0 auto;padding:14px}
 </style>
 </head>
 <body>
-<div id="login"><h1>🔐 İstek Yönetimi</h1><p class="meta">Yapımcı şifresini gir</p><input id="pw" type="password" autocomplete="current-password" placeholder="Şifre"><div class="err" id="lerr"></div><button class="btn" id="go">Giriş</button></div>
+<div id="login"><h1>🔐 İstek Yönetimi</h1><p class="meta">Yapımcı şifresini gir</p><input id="pw" type="password" autocomplete="current-password" placeholder="Şifre"><div class="err" id="lerr"></div><button class="btn" id="go">Giriş</button><p style="margin-top:14px"><a href="/" style="color:inherit">🎮 Oyuna dön</a></p></div>
 <div id="app" hidden>
-<header><h1>💡 İstekler</h1><button class="btn alt" id="refresh">↻ Yenile</button><button class="btn alt" id="out">Çıkış</button></header>
+<header><h1>💡 İstekler</h1><a class="btn alt" href="/" style="text-decoration:none;display:inline-block">🎮 Oyuna dön</a><button class="btn alt" id="refresh">↻ Yenile</button><button class="btn alt" id="out">Çıkış</button></header>
 <main><div class="stats" id="stats"></div><div id="list"></div></main>
 </div>
 <div class="toast" id="toast"></div>
