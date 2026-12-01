@@ -1,8 +1,10 @@
 'use strict';
 /* Ortak yardımcılar: veri deposu (Upstash Redis REST), istek doğrulama, yanıt. Başında _ olduğu için Vercel bunu bir adres yapmaz. */
 const crypto = require('node:crypto');
-const DB_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const DB_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+/* Vercel bağlantıya ön ek koyabilir (STORAGE_KV_REST_API_URL gibi); bu yüzden sonu eşleşen değişkeni ararız. */
+const envFind = (...ends) => { const k = Object.keys(process.env).find((n) => ends.some((e) => n === e || n.endsWith('_' + e)) && process.env[n]); return k ? process.env[k] : ''; };
+const DB_URL = envFind('KV_REST_API_URL', 'UPSTASH_REDIS_REST_URL');
+const DB_TOKEN = envFind('KV_REST_API_TOKEN', 'UPSTASH_REDIS_REST_TOKEN');
 const mem = global.__mochiMem || (global.__mochiMem = { kv: new Map(), exp: new Map() });
 
 /* Yerel deneme için bellek deposu (sadece Vercel dışında çalışır) */
