@@ -95,7 +95,9 @@ Fh.build = (w, r) => {
     rects.forEach(([x0, x1, z0, z1]) => { box(g, slabM, (x0 + x1) / 2, (top + bot) / 2, (z0 + z1) / 2, x1 - x0, 0.35, z1 - z0); blk((x0 + x1) / 2, (z0 + z1) / 2, x1 - x0, z1 - z0, bot, top); });
     const base = Ly(f - 1), N = 26, rise = FH / N, run = (HX1 - HX0) / N, zs = north ? [-Z1, -Z0] : [Z0, Z1], zc = (zs[0] + zs[1]) / 2;
     for (let i = 0; i < N; i++) { const x0 = HX0 + i * run, y = base + (i + 1) * rise; box(g, i % 2 ? stepM : stepM2, x0 + run / 2, (y + base - 0.2) / 2, zc, run, y - base + 0.2, zs[1] - zs[0]); blk(x0 + run / 2, zc, run, zs[1] - zs[0], base - 0.2, y); }
+    Gal.rail(g, { north, base, top, HX0, HX1, HL, Z0, Z1, rise, run, N, cb: blk });
   }
+  for (let f = 0; f < 2; f++) Gal.floor(g, { hx: HX, hz: HZ, y0: Ly(f), inset: TH + 0.03, fid: r.fid, f, west: [-6, 6], ns: [-8] });
   /* çatı */
   const roofG = new T.Group(); roofG.position.y = Ly(FL - 1) + WH; g.add(roofG);
   const cone = mesh(geo('cone', 1, 1, 4), M(0xc2523a, { flatShading: true, roughness: 0.7 }), 0, 3.5, 0); cone.rotation.y = Math.PI / 4; cone.scale.set((2 * HX + 1.9) / 2 / 0.7071, 7, (2 * HZ + 1.9) / 2 / 0.7071); roofG.add(cone);

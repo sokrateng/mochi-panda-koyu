@@ -197,8 +197,10 @@ Home.rebuild = () => {
         const x0 = HX0 + i * run, x1 = x0 + run, y = base + (i + 1) * rise, sb = mesh(BOX(), i % 2 ? stepA : stepB, (x0 + x1) / 2, (y + base - 0.2) / 2, (zs[0] + zs[1]) / 2);
         sb.scale.set(run, y - base + 0.2, zs[1] - zs[0]); sb.receiveShadow = true; sb.castShadow = true; g.add(sb); col(x0, x1, base - 0.2, y, zs[0], zs[1]);
       }
+      Gal.rail(g, { north, base, top, HX0, HX1, HL, Z0, Z1, rise, run, N, cb: (cx, cz, sx, sz, y0, y1) => col(cx - sx / 2, cx + sx / 2, y0, y1, cz - sz / 2, cz + sz / 2) });
     }
   }
+  if (st >= 2) for (let f = 0; f < floors; f++) Gal.floor(g, { hx: HX, hz: HZ, y0: Ly(f), inset: Tk / 2 + 0.03, fid: 'mochi', f });
   if (st >= 3) {
     const roof = new T.Group(); roof.position.y = Ly(floors - 1) + WH; g.add(roof), Home.roof = roof;
     const rm = new T.MeshStandardMaterial({ color: roofC, roughness: 0.8, flatShading: true }), body = mesh(geo('cone', 1, 1, 4), rm, 0, 1.75, 0); body.rotation.y = Math.PI / 4; body.scale.set((2 * HX + 1.9) / 2 / 0.7071, 7, (2 * HZ + 1.9) / 2 / 0.7071); body.position.y = 3.5; body.castShadow = true; roof.add(body);
