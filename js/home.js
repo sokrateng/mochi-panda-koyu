@@ -24,7 +24,7 @@ const FOODS = {
   kebab:  { name: 'Şiş Kebap',       icon: '🍢', price: 10, en: 22, boost: 45, time: 4 },
 };
 const Home = (Ex.home = {
-  O: { x: -52, z: 38 }, HX: 20, HZ: 15, FY: 0.3, FH: 3.55, Y: { cx: -46, cz: 38, hx: 40, hz: 32 },
+  O: { x: -52, z: 38 }, HX: 20, HZ: 15, FY: 0.3, FH: 10.65, WH: 9.6, Y: { cx: -46, cz: 38, hx: 40, hz: 32 },
   fire: { x: -39, z: 32 }, grill: { x: -37, z: 45 }, bench: { x: -46, z: 28 }, plot: 0,
   w: null, solids: [], itx: [], seats: [], trees: [], grp: null, roof: null, wallMat: null, gate: null, chopCd: 0, grillT: 0, campT: 0, cook: null, party: null,
 });
@@ -166,7 +166,7 @@ Home.rebuild = () => {
     col(-HX - 0.45, HX + 0.45, -1, FY, -HZ - 0.45, HZ + 0.45);
     gAdd(g, hm(0xb7b2a4), HX + 0.9, 0.08, 0, 0.9, 0.16, 2.8);
   }
-  const floors = Home.floors(), WH = 3.2, FHt = Home.FH, Ly = (f) => FY + f * FHt;
+  const floors = Home.floors(), WH = Home.WH, WY = 4.4, FHt = Home.FH, Ly = (f) => FY + f * FHt;
   if (st >= 2) {
     const wm = new T.MeshStandardMaterial({ color: wallC, roughness: 0.85, transparent: true }); Home.wallMat = wm; Home.wallOp = 1;
     const fm = hm(0xffffff), glass = new T.MeshStandardMaterial({ color: 0xbfe6ff, emissive: 0x3a6a88, emissiveIntensity: 0.35, roughness: 0.1, metalness: 0.3 }), dm = hm(doorC);
@@ -180,18 +180,18 @@ Home.rebuild = () => {
         const lf = gAdd(g, dm, HX + 0.9, FY + 1.2, -1.75, 1.3, 2.4, 0.1); lf.rotation.y = 0.5; g.add(mesh(geo('sph', 0.07, 6, 5), hm(0xffd23f), HX + 1.3, FY + 1.2, -1.5));
       } else {
         wall(HX, 0, Tk, 2 * HZ + Tk, y0, y1);
-        [-10, -5, 5, 10].forEach((z) => { gAdd(g, fm, HX + 0.19, y0 + 1.8, z, 0.06, 1.3, 1.7); gAdd(g, glass, HX + 0.23, y0 + 1.8, z, 0.04, 1.05, 1.45); });
+        [-10, -5, 5, 10].forEach((z) => { gAdd(g, fm, HX + 0.19, y0 + WY, z, 0.06, 2.1, 1.7); gAdd(g, glass, HX + 0.23, y0 + WY, z, 0.04, 1.7, 1.45); });
       }
-      Array.from({ length: 8 }, (_, k) => -HX + 3 + (k * (2 * HX - 6)) / 7).flatMap((x) => [[x, -HZ], [x, HZ]]).forEach(([x, z]) => { const sd = z < 0 ? -1 : 1; gAdd(g, fm, x, y0 + 1.8, z + sd * 0.19, 1.7, 1.3, 0.06); gAdd(g, glass, x, y0 + 1.8, z + sd * 0.23, 1.45, 1.05, 0.04); gAdd(g, fm, x, y0 + 1.8, z + sd * 0.26, 0.06, 1.05, 0.04); });
-      gAdd(g, fm, -HX - 0.19, y0 + 1.8, 0, 0.06, 1.3, 1.7); gAdd(g, glass, -HX - 0.23, y0 + 1.8, 0, 0.04, 1.05, 1.45);
+      Array.from({ length: 8 }, (_, k) => -HX + 3 + (k * (2 * HX - 6)) / 7).flatMap((x) => [[x, -HZ], [x, HZ]]).forEach(([x, z]) => { const sd = z < 0 ? -1 : 1; gAdd(g, fm, x, y0 + WY, z + sd * 0.19, 1.7, 2.1, 0.06); gAdd(g, glass, x, y0 + WY, z + sd * 0.23, 1.45, 1.7, 0.04); gAdd(g, fm, x, y0 + WY, z + sd * 0.26, 0.06, 1.7, 0.04); });
+      gAdd(g, fm, -HX - 0.19, y0 + WY, 0, 0.06, 2.1, 1.7); gAdd(g, glass, -HX - 0.23, y0 + WY, 0, 0.04, 1.7, 1.45);
     }
     /* katlar arası döşeme (merdiven boşluklu) ve merdivenler */
-    const slabM = hm(0xc99a5c, { roughness: 0.7 }), stepA = hm(0xe0b074), stepB = hm(0xd6a15d), Z0 = HZ - 1.85, Z1 = HZ - 0.15, HX1 = HX - 0.18, HX0 = HX1 - 5.2, HL = HX0 - 1.3;
+    const slabM = hm(0xc99a5c, { roughness: 0.7 }), stepA = hm(0xe0b074), stepB = hm(0xd6a15d), Z0 = HZ - 1.85, Z1 = HZ - 0.15, HX1 = HX - 0.18, HX0 = HX1 - 15.6, HL = HX0 - 1.3;
     for (let f = 1; f < floors; f++) {
       const top = Ly(f), bot = top - 0.35, north = (f - 1) % 2 === 0;
       const rects = north ? [[-HX, HX, -HZ, -Z1], [-HX, HL, -Z1, -Z0], [HX1, HX, -Z1, -Z0], [-HX, HX, -Z0, HZ]] : [[-HX, HX, -HZ, Z0], [-HX, HL, Z0, Z1], [HX1, HX, Z0, Z1], [-HX, HX, Z1, HZ]];
       rects.forEach(([x0, x1, z0, z1]) => { const sl = mesh(BOX(), slabM, (x0 + x1) / 2, (top + bot) / 2, (z0 + z1) / 2); sl.scale.set(x1 - x0, 0.35, z1 - z0); sl.receiveShadow = true; sl.castShadow = true; g.add(sl); col(x0, x1, bot, top, z0, z1); });
-      const base = Ly(f - 1), N = 9, rise = FHt / N, run = (HX1 - HX0) / N, zs = north ? [-Z1, -Z0] : [Z0, Z1];
+      const base = Ly(f - 1), N = 27, rise = FHt / N, run = (HX1 - HX0) / N, zs = north ? [-Z1, -Z0] : [Z0, Z1];
       for (let i = 0; i < N; i++) {
         const x0 = HX0 + i * run, x1 = x0 + run, y = base + (i + 1) * rise, sb = mesh(BOX(), i % 2 ? stepA : stepB, (x0 + x1) / 2, (y + base - 0.2) / 2, (zs[0] + zs[1]) / 2);
         sb.scale.set(run, y - base + 0.2, zs[1] - zs[0]); sb.receiveShadow = true; sb.castShadow = true; g.add(sb); col(x0, x1, base - 0.2, y, zs[0], zs[1]);
@@ -242,6 +242,13 @@ Home.rebuild = () => {
     }
     for (let f = 3; f < floors; f++) { const by = Ly(f); rugAt(-HX / 2, 0, by, f % 2 ? 0x7fd8ff : 0xffd23f, 0xffffff); lampAt(HX - 0.75, -1.5, by); lampAt(-HX + 0.4, 0, by); pot(HX - 1.3, 1.0, by); sofa(-HX + 2.3, HZ - 1.0, by, false, by); sofa(-HX + 2.3, -HZ + 1.0, by, true, by); if (f % 2) bed(-HX + 9, -HZ + 2.1, by, by, `🛏️ Yatağa Yat (${f + 1}. kat)`); }
   }
+};
+
+/* İçerideyken kamerayı duvarların ve tavanın içinde tut (dışarısı görünmesin) */
+Home.clampCam = (v) => {
+  if (!Home.inside || !Home.O) return;
+  const O = Home.O, m = 0.7, f = Math.max(0, Math.floor((P.pos.y - Home.FY + 0.6) / Home.FH)), y0 = Home.FY + f * Home.FH;
+  v.x = clamp(v.x, O.x - Home.HX + m, O.x + Home.HX - m); v.z = clamp(v.z, O.z - Home.HZ + m, O.z + Home.HZ - m); v.y = clamp(v.y, y0 + 0.6, y0 + Home.WH - 0.6);
 };
 
 /* ---------- Otur / yat ---------- */
@@ -425,9 +432,9 @@ Home.update = (dt) => {
   if (Home.campT > 0 && Math.random() < 0.5) FX.spawn(Home.fire.x + rand(-0.4, 0.4), 0.9, Home.fire.z + rand(-0.4, 0.4), rand(-0.3, 0.3), rand(2, 4), rand(-0.3, 0.3), pick([0xff9a3d, 0xffd23f, 0xff6f61]), 0.13, 1.1, -1);
   Home.grillIt.label = Home.grillT > 0 ? `🍖 Yemek Pişir (${Home.fuelLeft(Home.grillT)})` : '🔥 Mangalı Yak (1 🪵)';
   Home.campIt.label = Home.party ? '🎉 Parti sürüyor!' : Home.campT > 0 ? (save.home.stage >= 3 ? '🌙 Pijama Partisi Başlat' : '🌙 Parti için evi bitir') : '🔥 Kamp Ateşini Yak (2 🪵)';
-  /* ev içinde çatı kalkar, duvarlar saydamlaşır */
+  /* ev içinde çatı kalkar; duvarlar opak kalır (dışarısı yalnız camdan görünür), kamera ev içinde tutulur (Home.clampCam) */
   if (Home.wallMat) {
-    const O = Home.O, inside = Math.abs(P.pos.x - O.x) < Home.HX + 0.4 && Math.abs(P.pos.z - O.z) < Home.HZ + 0.4 && P.pos.y < Home.FY + (Home.floors() - 1) * Home.FH + 3.6; Home.wallOp = lerp(Home.wallOp, inside ? 0.18 : 1, Math.min(1, dt * 7));
+    const O = Home.O, inside = Math.abs(P.pos.x - O.x) < Home.HX + 0.4 && Math.abs(P.pos.z - O.z) < Home.HZ + 0.4 && P.pos.y < Home.FY + (Home.floors() - 1) * Home.FH + Home.WH + 0.4; Home.wallOp = 1;
     Home.wallMat.opacity = Home.wallOp; Home.wallMat.depthWrite = Home.wallOp > 0.6; if (Home.roof) Home.roof.visible = !inside;
     if (inside && !Home.inside) G.ui.toast(save.home.items.bed || save.home.items.sofa ? '🏡 Evine girdin! Yatağa yat, koltuğa otur.' : '🏡 Evine girdin! Tezgahtan eşya ekle.'); Home.inside = inside;
   }
@@ -467,7 +474,7 @@ Home.dropGhost = (id) => {
   if (g.label) Labels.remove(g.label); Home.ghosts.delete(id);
 };
 Home.buildGhost = (id, p) => {
-  const w = Home.w, hs = p.hs, pl = HOME_PLOTS[hs.p], O = { x: pl.x - 16, z: pl.z }, HX = Home.HX, HZ = Home.HZ, FY = Home.FY, WH = 3.2, FHt = Home.FH, floors = hs.s >= 4 ? Math.min(10, hs.s - 2) : 1;
+  const w = Home.w, hs = p.hs, pl = HOME_PLOTS[hs.p], O = { x: pl.x - 16, z: pl.z }, HX = Home.HX, HZ = Home.HZ, FY = Home.FY, WH = Home.WH, FHt = Home.FH, floors = hs.s >= 4 ? Math.min(10, hs.s - 2) : 1;
   const grp = new T.Group(); grp.position.set(O.x, 0, O.z); w.group.add(grp); const solids = [];
   gAdd(grp, hm(0xc99a5c), 0, FY - 0.2, 0, 2 * HX + 0.9, 0.4, 2 * HZ + 0.9);
   let top = FY + 0.5;
@@ -475,7 +482,7 @@ Home.buildGhost = (id, p) => {
     const wm = hm(HOME_PAL.wall[hs.w] || 0xfff0d6);
     for (let f = 0; f < floors; f++) { const y0 = FY + f * FHt; gAdd(grp, wm, 0, y0 + WH / 2, 0, 2 * HX, WH, 2 * HZ); }
     gAdd(grp, hm(HOME_PAL.door[hs.d] || 0x4aa8ff), HX + 0.05, FY + 1.3, 0, 0.2, 2.6, 2.2);
-    [-HX + 2.1, -HX / 3, HX / 3, HX - 2.1].forEach((x) => { for (let f = 0; f < floors; f++) { gAdd(grp, hm(0xbfe6ff, { emissive: 0x3a6a88, emissiveIntensity: 0.35 }), x, FY + f * FHt + 1.8, HZ + 0.03, 1.45, 1.05, 0.06); gAdd(grp, hm(0xbfe6ff, { emissive: 0x3a6a88, emissiveIntensity: 0.35 }), x, FY + f * FHt + 1.8, -HZ - 0.03, 1.45, 1.05, 0.06); } });
+    [-HX + 2.1, -HX / 3, HX / 3, HX - 2.1].forEach((x) => { for (let f = 0; f < floors; f++) { gAdd(grp, hm(0xbfe6ff, { emissive: 0x3a6a88, emissiveIntensity: 0.35 }), x, FY + f * FHt + 4.4, HZ + 0.03, 1.45, 1.7, 0.06); gAdd(grp, hm(0xbfe6ff, { emissive: 0x3a6a88, emissiveIntensity: 0.35 }), x, FY + f * FHt + 4.4, -HZ - 0.03, 1.45, 1.7, 0.06); } });
     top = FY + (floors - 1) * FHt + WH;
   }
   if (hs.s >= 3) { const rm = hm(HOME_PAL.roof[hs.r] || 0xd9534f, { flatShading: true }), body = mesh(geo('cone', 1, 1, 4), rm, 0, top + 1.75, 0); body.rotation.y = Math.PI / 4; body.scale.set((2 * HX + 1.9) / 2 / 0.7071, 3.5, (2 * HZ + 1.9) / 2 / 0.7071); grp.add(body); top += 3.5; }

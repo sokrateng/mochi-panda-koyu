@@ -673,6 +673,7 @@ function snapCamera() { cam.target.set(P.pos.x, P.pos.y + 1.4 * charSize(), P.po
 function placeCamera(k) {
   const cp = Math.cos(cam.pitch), cd = cam.dist * Math.pow(bigK(), 0.9), want = new T.Vector3(cam.target.x + Math.sin(cam.yaw) * cp * cd, cam.target.y + Math.sin(cam.pitch) * cd, cam.target.z + Math.cos(cam.yaw) * cp * cd);
   if (G.world && G.world.groundAt) want.y = Math.max(want.y, G.world.groundAt(want.x, want.z) + 1.2);
+  if (typeof Home !== 'undefined' && Home.clampCam) Home.clampCam(want);
   cam.pos.lerp(want, k); camera.position.copy(cam.pos);
   if (G.shake > 0) { camera.position.x += rand(-1, 1) * G.shake * 0.3; camera.position.y += rand(-1, 1) * G.shake * 0.3; }
   camera.lookAt(cam.target);
