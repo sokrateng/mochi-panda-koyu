@@ -64,4 +64,16 @@ const putReq = (r) => db('SET', 'req:' + r.id, JSON.stringify(r));
 const pub = (r) => ({ id: r.id, no: r.no, devNo: r.devNo, cat: r.cat, emoji: r.emoji, text: r.text, status: r.status, note: r.note || '', ver: r.ver || '', fb: r.fb || '', createdAt: r.createdAt, updatedAt: r.updatedAt });
 async function limit(key, max, ttl) { const n = await db('INCR', key); if (n === 1) await db('EXPIRE', key, ttl); return n <= max; }
 
-module.exports = { db, send, fail, body, ip, safeEq, CATS, STATUS, FB, isDev, clean, checkText, pad, getReq, putReq, pub, limit };
+/* Yapımcıya telefon bildirimi (ntfy.sh). NTFY_TOPIC yoksa hiçbir şey yapmaz; hata oyunu etkilemez. */
+async function notify(title, message) {
+  const topic = process.env.NTFY_TOPIC;
+  if (!topic) return;
+  try {
+    const ac = new AbortController(), t = setTimeout(() => ac.abort(), 2500);
+    await fetch('https://ntfy.sh', { method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ topic, title, message, priority: 4, tags: ['panda_face'], click: process.env.NTFY_CLICK || undefined }) });
+    clearTimeout(t);
+  } catch (e) { /* sessizce geç */ }
+}
+
+module.exports = { notify, db, send, fail, body, ip, safeEq, CATS, STATUS, FB, isDev, clean, checkText, pad, getReq, putReq, pub, limit };
