@@ -1,6 +1,6 @@
 'use strict';
 /* ============ Arkadaş evleri (3 katlı, geniş), mahalle, mangal, pijama partisi ve yazışma ============ */
-const Fh = (G.fh = { slots: [], HX: 17, HZ: 13, FH: 3.7, FY: 0.1, WH: 3.3, FL: 10 });
+const Fh = (G.fh = { slots: [], HX: 17, HZ: 13, FH: 11.1, FY: 0.1, WH: 9.9, FL: 10 });
 const FH_ORIG = [['tavsan', -46, 8, 0xffe7c2], ['kaplumbaga', -46, -36, 0xc9f0cf], ['kedi', -46, 52, 0xffd5c2], ['tilki', -46, -80, 0xffe0a8], ['minipanda', 0, 62, 0xe6dcff]];
 const FH_COL = [0xffe7c2, 0xc9f0cf, 0xffd5c2, 0xffe0a8, 0xe6dcff, 0xcfe6ff, 0xffd1dc, 0xfff0d6, 0xcdeed6, 0xffe08a];
 const FH_ACC = [0xffa24a, 0x5ec27a, 0xff7eb6, 0xe8743b, 0xb28bff, 0x5ec8ff, 0xffd23f, 0x7ed957];
@@ -58,24 +58,23 @@ Fh.build = (w, r) => {
     wall(0, -HZ + TH / 2, HX * 2, TH, ya, yb); wall(-HX + TH / 2, 0, TH, HZ * 2, ya, yb); wall(HX - TH / 2, 0, TH, HZ * 2, ya, yb);
     if (f === 0) { wall(-(HX + DW / 2) / 2, HZ - TH / 2, fw, TH, ya, yb); wall((HX + DW / 2) / 2, HZ - TH / 2, fw, TH, ya, yb); wall(0, HZ - TH / 2, DW, TH, FY + DH, yb); }
     else wall(0, HZ - TH / 2, HX * 2, TH, ya, yb);
-    const bandZ = (z, w1, x0) => { box(g, trim, x0, ya + 1.9, z, w1, 1.5, TH + 0.1); box(g, glass, x0, ya + 1.9, z, w1 - 0.6, 1.0, TH + 0.16); };
+    const bandZ = (z, w1, x0) => { box(g, trim, x0, ya + 4.6, z, w1, 2.4, TH + 0.1); box(g, glass, x0, ya + 4.6, z, w1 - 0.6, 1.7, TH + 0.16); };
     if (f === 0) { [-1, 1].forEach((k) => bandZ(HZ - TH / 2, 8, k * (DW / 2 + 7))); } else bandZ(HZ - TH / 2, 2 * HX - 6, 0);
     bandZ(-HZ + TH / 2, 2 * HX - 6, 0);
-    [HX - TH / 2, -HX + TH / 2].forEach((x) => { box(g, trim, x, ya + 1.9, 0, TH + 0.1, 1.5, 2 * HZ - 6); box(g, glass, x, ya + 1.9, 0, TH + 0.16, 1.0, 2 * HZ - 6.6); });
+    [HX - TH / 2, -HX + TH / 2].forEach((x) => { box(g, trim, x, ya + 4.6, 0, TH + 0.1, 2.4, 2 * HZ - 6); box(g, glass, x, ya + 4.6, 0, TH + 0.16, 1.7, 2 * HZ - 6.6); });
   }
   /* kapı çerçevesi ve açık kapı kanadı */
   box(g, trim, -DW / 2 - 0.08, FY + DH / 2, HZ, 0.18, DH, 0.6); box(g, trim, DW / 2 + 0.08, FY + DH / 2, HZ, 0.18, DH, 0.6); box(g, trim, 0, FY + DH + 0.08, HZ, DW + 0.36, 0.18, 0.6);
   const leaf = new T.Group(); leaf.position.set(-DW / 2, FY, HZ + 0.05); leaf.rotation.y = -1.75; g.add(leaf); box(leaf, M(0x8a5a2b), DW / 4, DH / 2 - 0.05, 0, DW / 2, DH - 0.1, 0.08); box(leaf, M(0xffd23f, { metalness: 0.5 }), DW / 2 - 0.15, DH * 0.45, 0.07, 0.1, 0.1, 0.06);
   box(g, M(accent), 0, 0.12, HZ + 1.2, 3.0, 0.04, 1.6);
-  /* katlar arası döşeme (merdiven boşluklu) ve rampa görünümlü merdivenler */
-  const Z0 = HZ - 1.85, Z1 = HZ - 0.15, HX1 = HX - 0.18, HX0 = HX1 - 5.2, HL = HX0 - 1.3, stepM = M(0xe0b074);
+  /* katlar arası döşeme (merdiven boşluklu) ve basamaklı merdivenler */
+  const Z0 = HZ - 1.85, Z1 = HZ - 0.15, HX1 = HX - 0.18, HX0 = HX1 - 14.4, HL = HX0 - 1.3, stepM = M(0xe0b074), stepM2 = M(0xd6a15d);
   for (let f = 1; f < FL; f++) {
     const top = Ly(f), bot = top - 0.35, north = f % 2 === 1;
     const rects = north ? [[-HX, HX, -HZ, -Z1], [-HX, HL, -Z1, -Z0], [HX1, HX, -Z1, -Z0], [-HX, HX, -Z0, HZ]] : [[-HX, HX, -HZ, Z0], [-HX, HL, Z0, Z1], [HX1, HX, Z0, Z1], [-HX, HX, Z1, HZ]];
     rects.forEach(([x0, x1, z0, z1]) => { box(g, slabM, (x0 + x1) / 2, (top + bot) / 2, (z0 + z1) / 2, x1 - x0, 0.35, z1 - z0); blk((x0 + x1) / 2, (z0 + z1) / 2, x1 - x0, z1 - z0, bot, top); });
-    const base = Ly(f - 1), N = 9, rise = FH / N, run = (HX1 - HX0) / N, zs = north ? [-Z1, -Z0] : [Z0, Z1], zc = (zs[0] + zs[1]) / 2;
-    const ramp = box(g, stepM, (HX0 + HX1) / 2, base + FH / 2 - 0.1, zc, Math.hypot(HX1 - HX0, FH), 0.5, zs[1] - zs[0]); ramp.rotation.z = Math.atan2(FH, HX1 - HX0);
-    for (let i = 0; i < N; i++) { const x0 = HX0 + i * run, y = base + (i + 1) * rise; blk(x0 + run / 2, zc, run, zs[1] - zs[0], base - 0.2, y); }
+    const base = Ly(f - 1), N = 26, rise = FH / N, run = (HX1 - HX0) / N, zs = north ? [-Z1, -Z0] : [Z0, Z1], zc = (zs[0] + zs[1]) / 2;
+    for (let i = 0; i < N; i++) { const x0 = HX0 + i * run, y = base + (i + 1) * rise; box(g, i % 2 ? stepM : stepM2, x0 + run / 2, (y + base - 0.2) / 2, zc, run, y - base + 0.2, zs[1] - zs[0]); blk(x0 + run / 2, zc, run, zs[1] - zs[0], base - 0.2, y); }
   }
   /* çatı */
   const roofG = new T.Group(); roofG.position.y = Ly(FL - 1) + WH; g.add(roofG);
@@ -111,7 +110,7 @@ Fh.build = (w, r) => {
   /* 1. kat: yatak odası (8 yatak) */
   { const by = Ly(1); [-HX + 1.9, -HX + 4.7, -HX + 9, -HX + 11.8].forEach((bx) => [-HZ + 2.1, HZ - 2.1].forEach((bz) => bed(bx, bz, by, '🛏️ Yatağa Yat (2. kat)'))); rug(1.5, 0, by, 0x7fd8ff, 0xffffff, 1.5); lamp(HX - 0.8, 1.8, by); pot(HX - 1.1, -1.0, by); lamp(-1.2, -HZ + 0.8, by); }
   /* 2. kat: teras salonu */
-  { const by = Ly(2); [-5.2, -1.6, -9, 2].forEach((x) => { sofa(x, HZ - 1.0, by, false); sofa(x, -HZ + 1.0, by, true); }); rug(-3.4, 0, by, 0xffd23f, 0xff8fb1, 1.4); table(-3.4, 0, by); lamp(HX - 0.8, -2.2, by); lamp(-HX + 0.7, 0, by); pot(HX - 1.1, 1.0, by); }
+  { const by = Ly(2); [-5.2, -1.6, -9, -12.5].forEach((x) => { sofa(x, HZ - 1.0, by, false); sofa(x, -HZ + 1.0, by, true); }); rug(-3.4, 0, by, 0xffd23f, 0xff8fb1, 1.4); table(-3.4, 0, by); lamp(HX - 0.8, -2.2, by); lamp(-HX + 0.7, 0, by); pot(HX - 1.1, 1.0, by); }
   /* 3.–10. katlar: oda kat (halı, lamba, koltuk; tek sayılı katlarda yatak) */
   for (let f = 3; f < FL; f++) { const by = Ly(f); rug(-HX / 2, 0, by, f % 2 ? 0x7fd8ff : 0xffd23f, 0xffffff, 1.5); lamp(HX - 0.8, -1.5, by); sofa(-HX + 3, HZ - 1.0, by, false); if (f % 2) bed(-HX + 9, -HZ + 2.1, by, `🛏️ Yatağa Yat (${f + 1}. kat)`); }
   shadowAll(g, false, true); roofG.traverse((m) => { if (m.isMesh) m.castShadow = true; });
@@ -127,7 +126,7 @@ Fh.build = (w, r) => {
   for (let q = 0; q < 5; q++) { const sp = tw(Math.sin(q * 2) * 0.2, HZ + 0.9 + q * 1.5), st = mesh(geo('cyl', 0.62, 0.66, 0.08, 9), M(0xd6c3a0), sp.x, 0.04, sp.z); st.receiveShadow = true; w.group.add(st); }
   addSign(w, sg.x, 0, sg.z, rescued ? `${FRIENDS[r.fid].emoji} ${FRIENDS[r.fid].name}'in evi (10 katlı)! İçeri gir, yatağa yat, mangal yak, pijama partisi yap!` : '❔ Boş ev — arkadaşını bul!');
   if (rescued) { const n = makeCreature(r.fid); n.position.set(np.x, 0, np.z); n.rotation.y = r.rot + Math.PI * 0.9; w.group.add(n); w.npcs.push({ fid: r.fid, x: np.x, z: np.z, mesh: n }); }
-  const hrec = { minx: r.x - 20, maxx: r.x + 20, minz: r.z - 20, maxz: r.z + 20, o, hx: HX, hz: HZ, roof: roofG, mat: wallMat, op: 1, top: Ly(FL - 1) + WH + 0.6 }; w.houses.push(hrec);
+  const hrec = { minx: r.x - 20, maxx: r.x + 20, minz: r.z - 20, maxz: r.z + 20, o, hx: HX, hz: HZ, roof: roofG, mat: wallMat, op: 1, fy: FY, fh: FH, wh: WH, top: Ly(FL - 1) + WH + 0.6 }; w.houses.push(hrec);
   return { g, hrec, grill, solids: w.solids.slice(n0), itx: w.interacts.slice(i0), signs: w.signs.slice(s0), npcs: w.npcs.slice(np0), extra: [] };
 };
 Fh.destroy = (w, b) => {

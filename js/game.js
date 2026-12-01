@@ -608,11 +608,12 @@ function updateWorld(dt) {
   for (const bc of w.beacons) { bc.b.material.opacity = 0.27 + Math.sin(t * 2 + bc.x) * 0.07; bc.ring.scale.setScalar(1 + Math.sin(t * 3 + bc.z) * 0.08); bc.ring.rotation.z += dt; bc.star.rotation.y += dt * 2; bc.star.position.y = bc.top + Math.sin(t * 2) * 0.6; }
   for (const s of w.barriers) if (s.extra.visible) s.extra.children.forEach((c) => { if (c.userData.fold !== undefined) c.position.z = (c.userData.fold % 2 ? 0.22 : -0.22) + Math.sin(t * 2 + c.userData.fold * 0.9) * 0.1; });
   if (w.barriers.length && Math.random() < 0.35) { const s = pick(w.barriers); if (s.active && Math.hypot(p.x - (s.minx + s.maxx) / 2, p.z - (s.minz + s.maxz) / 2) < 40) FX.spawn(rand(s.minx, s.maxx), s.miny + rand(0.5, s.maxy - s.miny), (s.minz + s.maxz) / 2 + rand(-0.4, 0.4), 0, 1.2, 0, pick([0xe9dcff, 0xb28bff, 0xffffff]), 0.16, 1.4, 0); }
-  // evler: içeri girince çatı kalkar, duvarlar saydamlaşır
+  // evler: içeri girince çatı kalkar; duvarlar opak kalır, kamera ev içinde tutulur
+  G.curHouse = null;
   for (const h of w.houses) {
     const dx = p.x - h.o.x, dz = p.z - h.o.z, c = Math.cos(h.o.r), s = Math.sin(h.o.r), lx = dx * c - dz * s, lz = dx * s + dz * c;
     const inside = Math.abs(lx) < h.hx + 0.5 && Math.abs(lz) < h.hz + 0.5 && p.y < (h.top || 4.2);
-    h.op = lerp(h.op, inside ? 0.16 : 1, Math.min(1, dt * 7)); h.mat.transparent = true; h.mat.opacity = h.op; h.mat.depthWrite = h.op > 0.6; h.roof.visible = !inside;
+    if (inside) G.curHouse = h; h.op = 1; h.mat.transparent = true; h.mat.opacity = h.op; h.mat.depthWrite = h.op > 0.6; h.roof.visible = !inside;
     if (inside && !h.entered) { h.entered = true; G.ui.toast('🏠 Eve girdin! Yatağa, masaya ve rafa bak.'); } else if (!inside) h.entered = false;
   }
   // tabelalar & etkileşim
@@ -674,6 +675,13 @@ function placeCamera(k) {
   const cp = Math.cos(cam.pitch), cd = cam.dist * Math.pow(bigK(), 0.9), want = new T.Vector3(cam.target.x + Math.sin(cam.yaw) * cp * cd, cam.target.y + Math.sin(cam.pitch) * cd, cam.target.z + Math.cos(cam.yaw) * cp * cd);
   if (G.world && G.world.groundAt) want.y = Math.max(want.y, G.world.groundAt(want.x, want.z) + 1.2);
   if (typeof Home !== 'undefined' && Home.clampCam) Home.clampCam(want);
+  const hh = G.curHouse;
+  if (hh && hh.fh) {
+    const o = hh.o, c = Math.cos(o.r), s = Math.sin(o.r), dx = want.x - o.x, dz = want.z - o.z, m = 0.7;
+    const lx = clamp(dx * c - dz * s, -hh.hx + m, hh.hx - m), lz = clamp(dx * s + dz * c, -hh.hz + m, hh.hz - m);
+    const f = Math.max(0, Math.floor((P.pos.y - hh.fy + 0.6) / hh.fh)), y0 = hh.fy + f * hh.fh;
+    want.set(o.x + lx * c + lz * s, clamp(want.y, y0 + 0.6, y0 + hh.wh - 0.6), o.z - lx * s + lz * c);
+  }
   cam.pos.lerp(want, k); camera.position.copy(cam.pos);
   if (G.shake > 0) { camera.position.x += rand(-1, 1) * G.shake * 0.3; camera.position.y += rand(-1, 1) * G.shake * 0.3; }
   camera.lookAt(cam.target);
