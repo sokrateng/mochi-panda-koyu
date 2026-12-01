@@ -614,6 +614,7 @@ function updateWorld(dt) {
     const dx = p.x - h.o.x, dz = p.z - h.o.z, c = Math.cos(h.o.r), s = Math.sin(h.o.r), lx = dx * c - dz * s, lz = dx * s + dz * c;
     const inside = Math.abs(lx) < h.hx + 0.5 && Math.abs(lz) < h.hz + 0.5 && p.y < (h.top || 4.2);
     if (inside) G.curHouse = h; h.op = 1; h.mat.transparent = true; h.mat.opacity = h.op; h.mat.depthWrite = h.op > 0.6; h.roof.visible = !inside;
+    if (h.tag) { const k = 1 + Math.sin(t * 3 + h.ph) * 0.05; h.tag.position.y = h.tagY + Math.sin(t * 2 + h.ph) * 0.45; h.tag.scale.set(8 * k, 2.5 * k, 1); h.tag.material.rotation = Math.sin(t * 1.6 + h.ph) * 0.05; }
     if (inside && !h.entered) { h.entered = true; G.ui.toast('🏠 Eve girdin! Yatağa, masaya ve rafa bak.'); } else if (!inside) h.entered = false;
   }
   // tabelalar & etkileşim

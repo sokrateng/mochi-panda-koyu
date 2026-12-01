@@ -38,6 +38,26 @@ function fhGrill(w, gx, gz, yaw) {
   return rec;
 }
 
+/* Türkçe iyelik eki: Tosun'un, Kedi'nin, Axo'nun */
+function fhPoss(n) {
+  const v = 'aıoueiöüAIOUEİÖÜ', last = [...n].reverse().find((ch) => v.includes(ch)) || 'e', l = last.toLowerCase();
+  const suf = 'aı'.includes(l) ? 'ın' : 'ei'.includes(l) ? 'in' : 'ou'.includes(l) ? 'un' : 'ün';
+  return n + "'" + (v.includes(n[n.length - 1]) ? 'n' : '') + suf;
+}
+
+/* ---------- Kapı tabelası: kimin evi olduğunu gösteren hareketli levha ---------- */
+function fhTag(label, color) {
+  const c = document.createElement('canvas'); c.width = 640; c.height = 200; const x = c.getContext('2d');
+  const hex = '#' + new T.Color(color).getHexString(), rr = (px, py, w, h, r) => { x.beginPath(); x.moveTo(px + r, py); x.arcTo(px + w, py, px + w, py + h, r); x.arcTo(px + w, py + h, px, py + h, r); x.arcTo(px, py + h, px, py, r); x.arcTo(px, py, px + w, py, r); x.closePath(); };
+  x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 14; x.shadowOffsetY = 6; rr(14, 14, 612, 150, 44); x.fillStyle = '#fffaf0'; x.fill(); x.shadowColor = 'transparent';
+  rr(14, 14, 612, 150, 44); x.lineWidth = 12; x.strokeStyle = hex; x.stroke();
+  let fs = 74; x.font = `900 ${fs}px Fredoka, "Baloo 2", system-ui, sans-serif`; while (x.measureText(label).width > 540 && fs > 30) { fs -= 4; x.font = `900 ${fs}px Fredoka, "Baloo 2", system-ui, sans-serif`; }
+  x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#3a2a1a'; x.fillText(label, 320, 92);
+  x.fillStyle = hex; x.beginPath(); x.moveTo(290, 160); x.lineTo(350, 160); x.lineTo(320, 196); x.closePath(); x.fill();
+  const tex = new T.CanvasTexture(c); const sp = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, fog: false }));
+  sp.scale.set(8, 2.5, 1); sp.renderOrder = 5; return sp;
+}
+
 /* ---------- Ev kurucu ---------- */
 Fh.build = (w, r) => {
   const { HX, HZ, FH, FY, WH, FL } = Fh, TH = 0.5, DW = 3.2, DH = 3.0, o = { x: r.x, z: r.z, r: r.rot }, rescued = !!save.rescued[r.fid], hs = fhHash(r.fid);
@@ -125,8 +145,9 @@ Fh.build = (w, r) => {
   const grill = fhGrill(w, gp.x, gp.z, -r.rot + 0.4); blockAt(w, gp.x, 0, gp.z, 1.0, 1.4);
   for (let q = 0; q < 5; q++) { const sp = tw(Math.sin(q * 2) * 0.2, HZ + 0.9 + q * 1.5), st = mesh(geo('cyl', 0.62, 0.66, 0.08, 9), M(0xd6c3a0), sp.x, 0.04, sp.z); st.receiveShadow = true; w.group.add(st); }
   addSign(w, sg.x, 0, sg.z, rescued ? `${FRIENDS[r.fid].emoji} ${FRIENDS[r.fid].name}'in evi (10 katlı)! İçeri gir, yatağa yat, mangal yak, pijama partisi yap!` : '❔ Boş ev — arkadaşını bul!');
+  const tag = fhTag(rescued ? `${FRIENDS[r.fid].emoji} ${fhPoss(FRIENDS[r.fid].name)} Evi` : '❔ Boş Ev', accent), tagY = FY + DH + 3.2; tag.position.set(0, tagY, HZ + 1.2); g.add(tag);
   if (rescued) { const n = makeCreature(r.fid); n.position.set(np.x, 0, np.z); n.rotation.y = r.rot + Math.PI * 0.9; w.group.add(n); w.npcs.push({ fid: r.fid, x: np.x, z: np.z, mesh: n }); }
-  const hrec = { minx: r.x - 20, maxx: r.x + 20, minz: r.z - 20, maxz: r.z + 20, o, hx: HX, hz: HZ, roof: roofG, mat: wallMat, op: 1, fy: FY, fh: FH, wh: WH, top: Ly(FL - 1) + WH + 0.6 }; w.houses.push(hrec);
+  const hrec = { minx: r.x - 20, maxx: r.x + 20, minz: r.z - 20, maxz: r.z + 20, o, hx: HX, hz: HZ, roof: roofG, mat: wallMat, op: 1, tag, tagY, ph: hs % 7, fy: FY, fh: FH, wh: WH, top: Ly(FL - 1) + WH + 0.6 }; w.houses.push(hrec);
   return { g, hrec, grill, solids: w.solids.slice(n0), itx: w.interacts.slice(i0), signs: w.signs.slice(s0), npcs: w.npcs.slice(np0), extra: [] };
 };
 Fh.destroy = (w, b) => {
